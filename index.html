@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://lacespaindev-ux.github.io/buenazo/img/escabeche.jpg">
 <meta property="og:type" content="restaurant">
 <meta property="og:locale" content="es_ES">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Buenazo! Bar Restaurante","servesCuisine":"Peruana","priceRange":"€€","telephone":"+34 640 90 16 74","image":"https://lacespaindev-ux.github.io/buenazo/img/escabeche.jpg","url":"https://lacespaindev-ux.github.io/buenazo/","address":{"@type":"PostalAddress","streetAddress":"Pl. de la Iglesia, 7","addressLocality":"Hoyo de Manzanares","postalCode":"28240","addressRegion":"Madrid","addressCountry":"ES"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"10:00","closes":"23:59"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:30","closes":"23:59"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.6","reviewCount":"57"},"acceptsReservations":"True"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Buenazo! Bar Restaurante","servesCuisine":"Peruana","priceRange":"€€","telephone":"+34 640 90 16 74","image":"https://lacespaindev-ux.github.io/buenazo/img/escabeche.jpg","url":"https://lacespaindev-ux.github.io/buenazo/","address":{"@type":"PostalAddress","streetAddress":"Pl. de la Iglesia, 7","addressLocality":"Hoyo de Manzanares","postalCode":"28240","addressRegion":"Madrid","addressCountry":"ES"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"10:00","closes":"23:59"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:30","closes":"23:59"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.6","reviewCount":"58"},"acceptsReservations":"True"}</script>
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
@@ -19,7 +19,7 @@
 <link rel="canonical" href="https://lacespaindev-ux.github.io/buenazo/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Karla:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:wght@400;500;700;800&display=swap">
 <style>
 /* Layout: la alegría de una picantería limeña — rótulo gordo como su logo, rojo de la bandera, amarillo ají y una carta impresa con precios en columna */
 :root{
@@ -32,7 +32,7 @@
   --aji:#f3b21b;        /* ají amarillo */
   --lime:#5b8c2a;       /* limón y culantro */
   --line:rgba(26,20,18,.15);
-  --f-display:"Lilita One","Arial Black",Impact,sans-serif;
+  --f-display:"Anton","Impact","Arial Narrow Bold",sans-serif;
   --f-body:"Karla",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
@@ -256,6 +256,69 @@ footer a{text-decoration:none}footer a:hover{color:var(--red)}
 .mapa svg{display:block;width:100%;height:auto}
 .mapa span{position:absolute;left:12px;bottom:12px;background:var(--paper);color:var(--ink);font-weight:700;font-size:.9rem;padding:7px 12px;border-radius:999px}
 footer .legal{display:flex;gap:16px;flex-wrap:wrap}
+
+/* ===== v2: identidad propia ===== */
+h1,h2,h3{text-transform:uppercase;letter-spacing:.01em}
+h2{font-size:clamp(2.6rem,9vw,4.2rem);line-height:.95}
+.brand img{height:40px;width:auto;display:block;filter:drop-shadow(0 1px 0 rgba(0,0,0,.15))}
+.top{background:var(--red);border-bottom:0}
+.top .nav a.l{color:#fff;opacity:.9}.top .nav a.l:hover{color:var(--aji)}
+.top .btn.sm.red{background:var(--ink);border-color:var(--ink)}
+.top .burger{border-color:#fff;color:#fff}
+.panel{background:var(--red);border:0}.panel a{color:#fff;border-color:rgba(255,255,255,.25)}.panel a.cta{background:var(--ink)}
+.hero{background:var(--red);color:#fff;position:relative}
+.hero::after{display:none;content:"";position:absolute;left:0;right:0;bottom:-1px;height:18px;background:
+  linear-gradient(135deg,var(--red) 25%,transparent 25%) -9px 0/18px 18px,
+  linear-gradient(225deg,var(--red) 25%,transparent 25%) -9px 0/18px 18px;z-index:2}
+.hero .wrap{padding-block:30px 64px;gap:40px}
+.hero h1{transform:none;margin:0;font-size:0;line-height:0}
+.hero h1 img{width:min(100%,560px);height:auto;filter:drop-shadow(0 10px 0 rgba(0,0,0,.18));transform:rotate(-3deg);transform-origin:left center}
+.hero .sub{font-family:var(--f-body);font-weight:800;font-size:clamp(1.15rem,3.6vw,1.45rem);line-height:1.3;margin:22px 0 8px;max-width:30ch}
+.hero .lede{color:#fff;opacity:.88;margin-bottom:20px}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.live{margin:0;border-color:var(--ink);color:var(--ink)}
+.rating{margin:0;display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:700;font-size:.92rem}
+.rating b{font-family:var(--f-display);font-weight:400;font-size:1.15rem;color:#fff}
+.rating .stars{-webkit-text-stroke:0;letter-spacing:1px}
+.ctas.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px}
+.ctas.duo .btn{width:100%;min-height:54px;padding:12px 10px;border-radius:14px;white-space:nowrap;font-size:1rem}
+.btn.wa{background:#25d366;border-color:#25d366;color:#08331a}
+.btn.wa:hover{box-shadow:0 5px 0 #149c48}
+.btn.light{background:#fff;border-color:#fff;color:var(--ink)}
+.btn.light:hover{box-shadow:0 5px 0 var(--ink)}
+.hero-pics img{border-color:#fff;border-width:7px}
+.hero-pics .a{transform:rotate(4deg)}
+.ticker{background:var(--ink);color:var(--aji);overflow:hidden;white-space:nowrap;padding:14px 0 12px;margin-top:-1px;position:relative}
+.ticker-edge{height:16px;background:linear-gradient(135deg,var(--ink) 33%,transparent 33%) 0 0/16px 16px,linear-gradient(225deg,var(--ink) 33%,transparent 33%) 0 0/16px 16px;margin-top:-1px}
+.brand{transition:opacity .25s}.at-top .brand{opacity:0;pointer-events:none}
+.carta .wrap{padding-block:52px 80px}
+.order-hint{border:0;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:.95rem}
+.order-hint b{color:var(--aji)!important}
+.tk{display:inline-block;animation:tk 32s linear infinite}
+.tk span{font-family:var(--f-display);text-transform:uppercase;font-size:1.5rem;letter-spacing:.03em;margin:0 18px}
+.tk span::after{content:"✸";color:var(--red);margin-left:36px}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tk{animation:none}}
+.hits{display:none}
+.carta-head{margin-bottom:22px}
+.sec h3{font-size:2rem}
+.dish b{font-weight:800}
+.dish .p{font-family:var(--f-body);font-weight:800;font-size:1.05rem}
+.chips{top:calc(env(safe-area-inset-top,0px) + 60px)}
+.juego h2{color:#fff}
+.visita h2{color:var(--aji)}
+.visita .btn.wa{color:#08331a}
+.ops-foot .btn{border-radius:14px}
+@media (max-width:880px){
+  .hero .wrap{padding-block:22px 58px}
+  .hero-pics{max-width:none;aspect-ratio:auto;min-height:0;display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:end}
+  .hero-pics img{position:static;width:100%!important;border-width:5px}
+  .hero-pics .a{aspect-ratio:3/4;transform:rotate(2deg)}
+  .hero-pics .b{aspect-ratio:3/4;transform:rotate(-3deg)}
+}
+@media (max-width:380px){.ctas.duo .btn{font-size:.92rem}.ctas.duo .btn svg{display:none}}
+.card .clue{font-family:var(--f-body);font-weight:800;font-size:1.3rem;line-height:1.3}
+.card .end .big{font-family:var(--f-display)}
 </style>
 </head>
 <body>
@@ -268,7 +331,7 @@ footer .legal{display:flex;gap:16px;flex-wrap:wrap}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#inicio">Buenazo<span>!</span></a>
+    <a class="brand" href="#inicio" aria-label="Buenazo! inicio"><img src="img/logo-sm.png" alt="Buenazo!" width="137" height="40"></a>
     <nav class="nav" aria-label="Secciones">
       <a class="l" href="#carta">Carta</a>
       <a class="l" href="#juego">Juego</a>
@@ -294,43 +357,41 @@ footer .legal{display:flex;gap:16px;flex-wrap:wrap}
   <section class="hero">
     <div class="wrap">
       <div class="hero-txt">
-        <div class="tag">Bar restaurante · Plaza de la Iglesia, Hoyo</div>
-        <h1>Buenazo<span>!</span></h1>
-        <p class="sub">Cocina peruana <mark>de verdad</mark> en Hoyo de Manzanares</p>
-        <p class="lede">Ceviche, lomo saltado, ají de gallina y arroz chaufa como en Lima. Y desde por la mañana, café y bocadillos para empezar el día. Para comer aquí, para llevar o a domicilio.</p>
-        <div class="ctas">
-          <a class="btn red" href="https://wa.me/34640901674?text=Hola%2C%20quer%C3%ADa%20reservar%20en%20Buenazo!" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Reservar por WhatsApp</a>
-          <a class="btn" href="#carta">🥡 Pedir para llevar</a>
+        <h1><img src="img/logo.png" alt="Buenazo!" width="857" height="251" fetchpriority="high"></h1>
+        <p class="sub">Cocina peruana en la Plaza de la Iglesia de Hoyo de Manzanares</p>
+        <p class="lede">Ceviche, lomo saltado, ají de gallina y arroz chaufa como en Lima. Desde las 8:30, café y bocadillos. Para comer aquí, para llevar o a domicilio.</p>
+        <div class="meta-row">
+          <div class="live" id="live"><i></i><span>Abierto hoy</span></div>
+          <a class="rating" href="#opiniones"><b>4,6</b><span class="stars">★★★★★</span><span>58 reseñas</span></a>
         </div>
-        <div class="live" id="live"><i></i><span>Abierto hoy</span></div>
-        <div class="rating"><b>4,6</b><span class="stars">★★★★★</span><span>57 reseñas en Google</span></div>
+        <div class="ctas duo">
+          <a class="btn wa" href="https://wa.me/34640901674?text=Hola%2C%20quer%C3%ADa%20reservar%20en%20Buenazo!" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Reservar</a>
+          <a class="btn light" href="#carta">Pedir para llevar</a>
+        </div>
       </div>
       <div class="hero-pics">
-        <div class="sticker">¡Pa'<br>repetir!</div>
-        <img class="a" src="img/escabeche.jpg" alt="Escabeche de pollo con arroz, huevo y aceituna" fetchpriority="high">
+        <img class="a" src="img/escabeche.jpg" alt="Escabeche de pollo con arroz, huevo y aceituna">
         <img class="b" src="img/desayuno.jpg" alt="Café y bocadillo de carne en una mesa de Buenazo!">
       </div>
     </div>
   </section>
 
-  <section class="hits">
-    <div class="wrap">
-      <article><h3>Ceviche</h3><p>El plato que más nombran nuestros clientes: pescado al limón con cebolla, ají y batata.</p></article>
-      <article><h3>Menú del día</h3><p>Comida casera peruana a buen precio. Pregunta qué hay hoy.</p></article>
-      <article><h3>Desayunos</h3><p>Abrimos a las 8:30 con café y bocadillos. El pan con lomo, a cualquier hora.</p></article>
-    </div>
-  </section>
+  <div class="ticker" aria-hidden="true"><div class="tk">
+    <span>Ceviche</span><span>Lomo saltado</span><span>Ají de gallina</span><span>Arroz chaufa</span><span>Anticuchos</span><span>Causa limeña</span><span>Pan con lomo</span><span>Menú del día</span>
+    <span>Ceviche</span><span>Lomo saltado</span><span>Ají de gallina</span><span>Arroz chaufa</span><span>Anticuchos</span><span>Causa limeña</span><span>Pan con lomo</span><span>Menú del día</span>
+  </div></div>
+  <div class="ticker-edge" aria-hidden="true"></div>
 
   <section class="carta" id="carta">
     <div class="wrap">
       <div class="carta-head">
-        <div><div class="tag">La carta</div><h2>Sabores del Perú</h2></div>
+        <div><h2>La carta</h2></div>
         <p>Platos para compartir o para darse un gusto. Si no sabes por dónde empezar, pregúntanos.</p>
       </div>
       <nav class="chips" id="chips" aria-label="Secciones de la carta">
         <a href="#s-entrantes" class="on">Entrantes</a><a href="#s-marinos">Marinos</a><a href="#s-criollos">Criollos</a><a href="#s-duos">Dúos</a>
       </nav>
-      <div class="order-hint"><span>🥡</span><div>Pulsa <b style="color:var(--red)">+</b> en lo que te apetezca y mándanos el pedido por WhatsApp. Para llevar o desde tu mesa.</div></div>
+      <div class="order-hint"><span>🥡</span><div>Pulsa <b>+</b> en lo que te apetezca y pide por WhatsApp, para llevar o desde tu mesa.</div></div>
       <div class="menu">
         <div class="sec" id="s-entrantes">
           <h3>Entrantes</h3>
@@ -370,7 +431,6 @@ footer .legal{display:flex;gap:16px;flex-wrap:wrap}
   <section class="juego" id="juego">
     <div class="wrap">
       <div>
-        <div class="tag">Mientras esperas</div>
         <h2>¿Cuánto sabes de cocina peruana?</h2>
         <p class="l">Cinco platos, cinco pistas. Juega mientras sale lo tuyo de la cocina y reta a los de tu mesa a superarte.</p>
       </div>
@@ -380,8 +440,7 @@ footer .legal{display:flex;gap:16px;flex-wrap:wrap}
 
   <section class="fotos" id="fotos">
     <div class="wrap">
-      <div class="tag">El local</div>
-      <h2>En la Plaza de la Iglesia</h2>
+      <h2>El local</h2>
       <div class="photos">
         <figure><img src="img/escabeche.jpg" alt="Escabeche de pollo" loading="lazy"><figcaption>Escabeche de pollo<span>Uno de nuestros guisos</span></figcaption></figure>
         <figure><img src="img/desayuno.jpg" alt="Café con bocadillo de carne" loading="lazy"><figcaption>Café con bocadillo de carne<span>Desayunos desde las 8:30</span></figcaption></figure>
@@ -392,8 +451,7 @@ footer .legal{display:flex;gap:16px;flex-wrap:wrap}
 
   <section class="ops" id="opiniones">
     <div class="wrap">
-      <div class="tag">Lo que dicen en Google</div>
-      <h2>La gente sale contenta</h2>
+      <h2>Lo que dicen en Google</h2>
       <div class="ops-grid">
         <a class="op" href="https://www.google.com/maps/place/?q=place_id:ChIJ14V6zlp3QQ0R4pONeQXErSc" target="_blank" rel="noopener"><span class="stars">★★★★★</span><q>La comida 100% auténtica. Muy rico y perfectamente presentado.</q><span class="who">H. A. · Local Guide</span></a>
         <a class="op" href="https://www.google.com/maps/place/?q=place_id:ChIJ14V6zlp3QQ0R4pONeQXErSc" target="_blank" rel="noopener"><span class="stars">★★★★★</span><q>El arroz chaufa y el lomo saltado, espectaculares.</q><span class="who">Patricia R. · Local Guide</span></a>
@@ -401,7 +459,7 @@ footer .legal{display:flex;gap:16px;flex-wrap:wrap}
         <a class="op" href="https://www.google.com/maps/place/?q=place_id:ChIJ14V6zlp3QQ0R4pONeQXErSc" target="_blank" rel="noopener"><span class="stars">★★★★★</span><q>Muy buen trato y cerveza fría, no se puede pedir más.</q><span class="who">Reseña en Google</span></a>
       </div>
       <div class="ops-foot">
-        <span><b>4,6</b> <span class="stars">★★★★★</span> · 57 reseñas en Google</span>
+        <span><b>4,6</b> <span class="stars">★★★★★</span> · 58 reseñas en Google</span>
         <a class="btn" href="https://www.google.com/maps/place/?q=place_id:ChIJ14V6zlp3QQ0R4pONeQXErSc" target="_blank" rel="noopener">Ver todas en Google ↗</a>
       </div>
     </div>
@@ -410,8 +468,7 @@ footer .legal{display:flex;gap:16px;flex-wrap:wrap}
   <section class="visita" id="visita">
     <div class="wrap">
       <div>
-        <div class="tag">Horario</div>
-        <h2>Cuándo abrimos</h2>
+        <h2>Horario</h2>
         <ul class="hours" id="hours">
           <li data-d="1"><span>Lunes</span><span>10:00 – 00:00</span></li>
           <li data-d="2" class="off"><span>Martes</span><span>Cerrado</span></li>
@@ -423,15 +480,14 @@ footer .legal{display:flex;gap:16px;flex-wrap:wrap}
         </ul>
       </div>
       <div>
-        <div class="tag">Dónde estamos</div>
-        <h2>Plaza de la Iglesia, 7</h2>
+        <h2>Dónde estamos</h2>
         <dl>
           <div><dt>Dirección</dt><dd>Pl. de la Iglesia, 7<br>28240 Hoyo de Manzanares, Madrid</dd></div>
           <div><dt>Teléfono y WhatsApp</dt><dd><span id="tel">640 90 16 74</span><button class="copy" type="button" id="copyTel">Copiar</button></dd></div>
           <div><dt>Servicio</dt><dd>En el local, para llevar y a domicilio</dd></div>
         </dl>
-        <div class="ctas">
-          <a class="btn red" href="https://wa.me/34640901674?text=Hola%2C%20quer%C3%ADa%20reservar%20en%20Buenazo!" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Reservar</a>
+        <div class="ctas duo">
+          <a class="btn wa" href="https://wa.me/34640901674?text=Hola%2C%20quer%C3%ADa%20reservar%20en%20Buenazo!" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Reservar</a>
           <a class="btn" href="https://www.google.com/maps/place/?q=place_id:ChIJ14V6zlp3QQ0R4pONeQXErSc" target="_blank" rel="noopener">Cómo llegar</a>
         </div>
         <div class="mapa"><iframe title="Mapa: Buenazo! en la Plaza de la Iglesia de Hoyo de Manzanares" src="https://maps.google.com/maps?q=Buenazo%20Bar%20Restaurante%2C%20Plaza%20de%20la%20Iglesia%207%2C%20Hoyo%20de%20Manzanares&z=16&output=embed" width="100%" height="240" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
@@ -467,6 +523,8 @@ footer .legal{display:flex;gap:16px;flex-wrap:wrap}
   });
 })();
 
+/* ---- logo de cabecera: aparece al bajar ---- */
+(function(){var h=document.querySelector('.hero h1');function t(){document.body.classList.toggle('at-top',h.getBoundingClientRect().bottom>70)}addEventListener('scroll',t,{passive:true});t()})();
 /* ---- estado en directo (hora de Madrid) ---- */
 (function(){
   var H={0:[510,1440],1:[600,1440],2:null,3:[510,1440],4:[510,1440],5:[510,1440],6:[510,1440]};
