@@ -163,6 +163,89 @@ footer a{text-decoration:none}footer a:hover{color:var(--red)}
 
 .wa-float{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
 .wa-float svg{width:28px;height:28px}
+.wa-float.hide{opacity:0;pointer-events:none;transform:scale(.6)}
+.wa-float{transition:opacity .2s,transform .2s}
+
+/* estado en directo */
+.live{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 14px 6px 10px;border-radius:999px;background:#fff;border:2px solid var(--ink);font-weight:700;font-size:.92rem}
+.live i{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(91,140,42,.6);animation:pulse 1.8s infinite}
+.live.off i{background:var(--red);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(91,140,42,0)}100%{box-shadow:0 0 0 0 rgba(91,140,42,0)}}
+.mesa-banner{background:var(--aji);color:var(--ink);text-align:center;font-weight:700;padding:9px 18px;font-size:.98rem}
+.mesa-banner b{font-family:var(--f-display);font-weight:400;font-size:1.15rem}
+
+/* carta: pestañas y añadir */
+.chips{position:sticky;top:calc(env(safe-area-inset-top,0px) + 65px);z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px 0 12px;margin:-6px 0 26px;background:var(--paper);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;font-weight:700;font-size:.92rem;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:#fff;white-space:nowrap}
+.chips a.on{background:var(--ink);color:var(--paper)}
+.dish .row{align-items:center}
+.dish .rt{display:flex;align-items:center;gap:10px}
+.add{width:34px;height:34px;flex:none;border-radius:50%;border:2px solid var(--red);background:#fff;color:var(--red);font:700 1.3rem/1 var(--f-body);cursor:pointer;display:grid;place-items:center;transition:background .15s,color .15s,transform .15s}
+.add:active{transform:scale(.88)}
+.add.in{background:var(--red);color:#fff;font-size:.95rem}
+.sec{scroll-margin-top:150px}
+.order-hint{display:flex;gap:12px;align-items:center;background:#fff;border:2px dashed var(--red);border-radius:16px;padding:12px 16px;margin:0 0 30px;font-weight:700;font-size:.95rem}
+.order-hint span{font-size:1.5rem}
+
+/* barra de pedido */
+.obar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:#fff;border-radius:18px;padding:12px 12px 12px 18px;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);transform:translateY(140%);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.obar.show{transform:none}
+.obar small{display:block;opacity:.7;font-size:.8rem}
+.obar b{font-family:var(--f-display);font-weight:400;font-size:1.3rem}
+.obar button{border:0;border-radius:12px;background:var(--red);color:#fff;font:700 1rem var(--f-body);padding:12px 18px;cursor:pointer}
+.sheet-bg{position:fixed;inset:0;z-index:50;background:rgba(26,20,18,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet-bg.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-width:600px;margin:0 auto;background:var(--paper);border-radius:24px 24px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto;transform:translateY(105%);transition:transform .3s ease}
+.sheet.show{transform:none}
+.sheet .grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:4px auto 14px}
+.sheet h3{font-size:1.8rem;display:flex;justify-content:space-between;align-items:center}
+.sheet .x{border:0;background:none;font-size:1.6rem;cursor:pointer;color:var(--ink-soft)}
+.ol{list-style:none;margin:14px 0;padding:0}
+.ol li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.ol li .n{flex:1;font-weight:700;line-height:1.25}
+.ol li .n small{display:block;font-weight:400;color:var(--ink-soft)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:#fff;font:700 1rem var(--f-body);cursor:pointer}
+.qty span{min-width:18px;text-align:center;font-weight:700}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:4px;margin:8px 0 12px}
+.seg button{border:0;border-radius:10px;padding:10px;font:700 .95rem var(--f-body);background:none;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.fld{display:block;margin:10px 0}
+.fld span{display:block;font-weight:700;font-size:.85rem;margin-bottom:4px}
+.fld input,.fld select{width:100%;font:500 1rem var(--f-body);padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 12px;font-weight:700}
+.tot b{font-family:var(--f-display);font-weight:400;font-size:1.8rem}
+.send{width:100%;justify-content:center}
+.sheet .fine{font-size:.82rem;color:var(--ink-soft);text-align:center;margin:10px 0 0}
+
+/* juego */
+.juego{background:var(--red);color:#fff;overflow:hidden}
+.juego .wrap{padding-block:76px;display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.juego .tag{color:var(--aji)}
+.juego p.l{opacity:.92;max-width:40ch}
+.card{background:var(--paper);color:var(--ink);border-radius:24px;border:3px solid var(--ink);box-shadow:0 10px 0 var(--ink);padding:24px;min-height:330px;display:flex;flex-direction:column}
+.card .meta{display:flex;justify-content:space-between;font-weight:700;font-size:.85rem;color:var(--ink-soft)}
+.card .dots{display:flex;gap:5px}
+.card .dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.card .dots i.ok{background:var(--lime)}.card .dots i.ko{background:var(--red)}
+.card .clue{font-family:var(--f-display);font-size:1.45rem;line-height:1.15;margin:16px 0 18px}
+.opts{display:grid;gap:9px;margin-top:auto}
+.opts button{text-align:left;font:700 1rem var(--f-body);padding:13px 16px;border-radius:14px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;transition:transform .12s}
+.opts button:hover{transform:translateX(3px)}
+.opts button.ok{background:var(--lime);color:#fff;border-color:var(--lime)}
+.opts button.ko{background:var(--red);color:#fff;border-color:var(--red)}
+.opts button:disabled{cursor:default;transform:none}
+.card .end{text-align:center;margin:auto 0}
+.card .end .big{font-family:var(--f-display);font-size:4rem;line-height:1;color:var(--red)}
+.card .end p{margin:8px 0 18px}
+@media (max-width:860px){.juego .wrap{grid-template-columns:1fr;gap:28px;padding-block:60px}}
+
+/* cómo llegar */
+.mapa{display:block;margin-top:24px;background:#2a221e;border-radius:18px;overflow:hidden;border:2px solid rgba(255,248,238,.25);position:relative;text-decoration:none}
+.mapa svg{display:block;width:100%;height:auto}
+.mapa span{position:absolute;left:12px;bottom:12px;background:var(--paper);color:var(--ink);font-weight:700;font-size:.9rem;padding:7px 12px;border-radius:999px}
+footer .legal{display:flex;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -171,11 +254,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--red)}
   <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.2 1.5Z"/></symbol>
 </svg>
 
+<div class="mesa-banner" id="mesaBanner" hidden>Estás en la <b id="mesaN">mesa</b> · pide desde aquí y te lo llevamos</div>
+
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#inicio">Buenazo<span>!</span></a>
     <nav class="nav" aria-label="Secciones">
       <a class="l" href="#carta">Carta</a>
+      <a class="l" href="#juego">Juego</a>
       <a class="l" href="#fotos">Fotos</a>
       <a class="l" href="#opiniones">Opiniones</a>
       <a class="l" href="#visita">Horario</a>
@@ -185,6 +271,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--red)}
     <div class="panel" id="panel" role="navigation" aria-label="Menú de la web" hidden>
       <a href="#inicio">Inicio</a>
       <a href="#carta">La carta</a>
+      <a href="#juego">Juego mientras esperas</a>
       <a href="#fotos">Fotos</a>
       <a href="#opiniones">Opiniones</a>
       <a href="#visita">Horario y cómo llegar</a>
@@ -205,6 +292,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--red)}
           <a class="btn red" href="https://wa.me/34640901674?text=Hola%2C%20quer%C3%ADa%20reservar%20en%20Buenazo!" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Reservar por WhatsApp</a>
           <a class="btn" href="#carta">Ver la carta</a>
         </div>
+        <div class="live" id="live"><i></i><span>Abierto hoy</span></div>
         <div class="rating"><b>4,6</b><span class="stars">★★★★★</span><span>57 reseñas en Google</span></div>
       </div>
       <div class="hero-pics">
@@ -229,8 +317,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--red)}
         <div><div class="tag">La carta</div><h2>Sabores del Perú</h2></div>
         <p>Platos para compartir o para darse un gusto. Si no sabes por dónde empezar, pregúntanos.</p>
       </div>
+      <nav class="chips" id="chips" aria-label="Secciones de la carta">
+        <a href="#s-entrantes" class="on">Entrantes</a><a href="#s-marinos">Marinos</a><a href="#s-criollos">Criollos</a><a href="#s-duos">Dúos</a>
+      </nav>
+      <div class="order-hint"><span>🥡</span><div>Pulsa <b style="color:var(--red)">+</b> en lo que te apetezca y mándanos el pedido por WhatsApp. Para llevar o desde tu mesa.</div></div>
       <div class="menu">
-        <div class="sec">
+        <div class="sec" id="s-entrantes">
           <h3>Entrantes</h3>
           <div class="dish"><div class="row"><b>Papa a la huancaína</b><span class="p">10,50 €</span></div><small>Papas con crema de ají amarillo, queso, leche, huevo y aceituna.</small></div>
           <div class="dish"><div class="row"><b>Causa limeña</b><span class="p">10,50 €</span></div><small>Capas de papa rellena con ají y limón. Bien fresquita.</small></div>
@@ -238,14 +330,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--red)}
           <div class="dish"><div class="row"><b>Papa rellena</b><span class="p">10,50 €</span></div><small>Papa frita por fuera, rellena de carne y huevo.</small></div>
           <div class="dish"><div class="row"><b>Tamales</b><span class="p">8,50 €</span></div><small>De pollo, envueltos en hoja y al vapor.</small></div>
         </div>
-        <div class="sec">
+        <div class="sec" id="s-marinos">
           <h3>Platos marinos</h3>
           <div class="dish"><div class="row"><b>Ceviche mixto</b><span class="p">21,00 €</span></div><small>Pescado y mariscos con su limón, ají y cebolla.</small></div>
           <div class="dish"><div class="row"><b>Ceviche de pescado</b><span class="p">18,50 €</span></div><small>El clásico: pescado en limón con cebolla, ají y batata.</small></div>
           <div class="dish"><div class="row"><b>Arroz con mariscos</b><span class="p">19,50 €</span></div><small>Arrocito sabroso con mariscos, ají y todo el sabor del mar.</small></div>
           <div class="dish"><div class="row"><b>Pescado frito con arroz y yuca</b><span class="p">18,50 €</span></div><small>Filete crocante con arroz y yuca. Pa' repetir.</small></div>
         </div>
-        <div class="sec">
+        <div class="sec" id="s-criollos">
           <h3>Criollos</h3>
           <div class="dish"><div class="row"><b>Lomo saltado</b><span class="p">19,50 €</span></div><small>Carne salteada con cebolla, tomate, papas fritas y arroz.</small></div>
           <div class="dish"><div class="row"><b>Ají de gallina</b><span class="p">19,50 €</span></div><small>Pollito en crema amarilla con arroz.</small></div>
@@ -254,7 +346,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--red)}
           <div class="dish"><div class="row"><b>Arroz chaufa</b><span class="p">14,50 €</span></div><small>El arroz frito peruano, con huevo, carne y sazón oriental.</small></div>
           <div class="dish"><div class="row"><b>Ronda de alitas</b><span class="p">10,50 €</span></div><small>Alitas crocantes en distintas salsas.</small></div>
         </div>
-        <div class="sec">
+        <div class="sec" id="s-duos">
           <h3>Dúos</h3>
           <div class="dish"><div class="row"><b>Dúo marino</b><span class="p">18,90 €</span></div><small>Ceviche y arroz con mariscos. Para los que quieren todo.</small></div>
           <div class="dish"><div class="row"><b>Dúo chalaco</b><span class="p">18,90 €</span></div><small>Ceviche con pescado frito. Pa' sentirte en la costa.</small></div>
@@ -262,6 +354,17 @@ footer a{text-decoration:none}footer a:hover{color:var(--red)}
         </div>
         <p class="note">También para llevar y a domicilio. Pregunta por el menú del día y los bocadillos.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="juego" id="juego">
+    <div class="wrap">
+      <div>
+        <div class="tag">Mientras esperas</div>
+        <h2>¿Cuánto sabes de cocina peruana?</h2>
+        <p class="l">Cinco platos, cinco pistas. Juega mientras sale lo tuyo de la cocina y reta a los de tu mesa a superarte.</p>
+      </div>
+      <div class="card" id="quiz" aria-live="polite"></div>
     </div>
   </section>
 
@@ -321,6 +424,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--red)}
           <a class="btn red" href="https://wa.me/34640901674?text=Hola%2C%20quer%C3%ADa%20reservar%20en%20Buenazo!" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Reservar</a>
           <a class="btn" href="https://www.google.com/maps/place/?q=place_id:ChIJ14V6zlp3QQ0R4pONeQXErSc" target="_blank" rel="noopener">Cómo llegar</a>
         </div>
+        <div class="mapa"><iframe title="Mapa: Buenazo! en la Plaza de la Iglesia de Hoyo de Manzanares" src="https://maps.google.com/maps?q=Buenazo%20Bar%20Restaurante%2C%20Plaza%20de%20la%20Iglesia%207%2C%20Hoyo%20de%20Manzanares&z=16&output=embed" width="100%" height="240" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       </div>
     </div>
   </section>
@@ -329,11 +433,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--red)}
 <footer>
   <div class="wrap">
     <span>© Buenazo! Bar Restaurante · Hoyo de Manzanares</span>
-    <a href="https://lacedev.com" target="_blank" rel="noopener">Web hecha por Lace</a>
+    <span class="legal"><a href="legal.html">Aviso legal y privacidad</a><a href="https://lacedev.com" target="_blank" rel="noopener">Web hecha por Lace</a></span>
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/34640901674?text=Hola%2C%20quer%C3%ADa%20reservar%20en%20Buenazo!" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+<a class="wa-float" id="waf" href="https://wa.me/34640901674?text=Hola%2C%20quer%C3%ADa%20reservar%20en%20Buenazo!" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
 <script>
 (function(){
@@ -351,6 +455,120 @@ footer a{text-decoration:none}footer a:hover{color:var(--red)}
     var sel=function(){var r=document.createRange();r.selectNodeContents(document.getElementById('tel'));var s=getSelection();s.removeAllRanges();s.addRange(r)};
     try{navigator.clipboard.writeText(txt).then(done,sel)}catch(e){sel()}
   });
+})();
+
+/* ---- estado en directo (hora de Madrid) ---- */
+(function(){
+  var H={0:[510,1440],1:[600,1440],2:null,3:[510,1440],4:[510,1440],5:[510,1440],6:[510,1440]};
+  var names=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function now(){try{var p=new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=x.value});var w=['dom','lun','mar','mié','jue','vie','sáb'].indexOf(o.weekday.replace('.','').toLowerCase());return {d:w<0?new Date().getDay():w,m:(+o.hour%24)*60+(+o.minute)}}catch(e){var t=new Date();return {d:t.getDay(),m:t.getHours()*60+t.getMinutes()}}}
+  function hm(m){var h=Math.floor(m/60)%24,mm=m%60;return h+':'+(mm<10?'0':'')+mm}
+  function upd(){
+    var el=document.getElementById('live');if(!el)return;var n=now(),h=H[n.d],txt,open=false;
+    if(h&&n.m>=h[0]&&n.m<h[1]){open=true;txt='Abierto ahora · hasta las 00:00'}
+    else if(h&&n.m<h[0]){txt='Cerrado · abrimos hoy a las '+hm(h[0])}
+    else{for(var i=1;i<8;i++){var d=(n.d+i)%7;if(H[d]){txt='Cerrado · abrimos el '+(i===1?'mañana':names[d])+' a las '+hm(H[d][0]);break}}}
+    el.classList.toggle('off',!open);el.querySelector('span').textContent=txt;
+  }
+  upd();setInterval(upd,60000);
+})();
+
+/* ---- carta: pestañas ---- */
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('#chips a'));
+  var secs=chips.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function on(i){chips.forEach(function(c,j){c.classList.toggle('on',i===j)});var c=chips[i];if(c&&c.parentNode.scrollWidth>c.parentNode.clientWidth)c.parentNode.scrollTo({left:c.offsetLeft-20,behavior:'smooth'})}
+  var cur=-1,tk=false;
+  function pick(){tk=false;var k=0;secs.forEach(function(s,j){if(s&&s.getBoundingClientRect().top<230)k=j});if(k!==cur){cur=k;on(k)}}
+  addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(pick)}},{passive:true});pick();
+})();
+
+/* ---- pedido por WhatsApp ---- */
+(function(){
+  var TEL='34640901674',cart={},order=[];
+  var mesa=(new URLSearchParams(location.search).get('mesa')||'').replace(/[^0-9A-Za-z]/g,'').slice(0,4);
+  if(mesa){var b=document.getElementById('mesaBanner');b.hidden=false;document.getElementById('mesaN').textContent='mesa '+mesa}
+  var mode=mesa?'mesa':'llevar';
+  function eur(n){return n.toFixed(2).replace('.',',')+' €'}
+  document.querySelectorAll('.dish').forEach(function(d,i){
+    var row=d.querySelector('.row'),name=row.querySelector('b').textContent.trim(),pe=row.querySelector('.p'),price=parseFloat(pe.textContent.replace(',','.'));
+    var rt=document.createElement('div');rt.className='rt';pe.parentNode.insertBefore(rt,pe);rt.appendChild(pe);
+    var bt=document.createElement('button');bt.type='button';bt.className='add';bt.textContent='+';bt.setAttribute('aria-label','Añadir '+name+' al pedido');
+    rt.appendChild(bt);var id='d'+i;cart[id]={n:name,p:price,q:0,btn:bt};
+    bt.addEventListener('click',function(){cart[id].q++;if(order.indexOf(id)<0)order.push(id);render();bump()});
+  });
+  var bar=document.createElement('div');bar.className='obar';bar.innerHTML='<div><small id="oc"></small><b id="ot"></b></div><button type="button" id="ov">Ver pedido</button>';document.body.appendChild(bar);
+  var bg=document.createElement('div');bg.className='sheet-bg';document.body.appendChild(bg);
+  var sh=document.createElement('div');sh.className='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Tu pedido');
+  sh.innerHTML='<div class="grab"></div><h3>Tu pedido<button class="x" type="button" aria-label="Cerrar">×</button></h3><ul class="ol" id="ol"></ul>'+
+   '<div class="seg" id="seg"><button type="button" data-m="llevar">🥡 Para llevar</button><button type="button" data-m="mesa">🍽️ En mi mesa</button></div>'+
+   '<label class="fld" id="fMesa"><span>Número de mesa</span><input id="iMesa" inputmode="numeric" maxlength="4" placeholder="Ej. 4"></label>'+
+   '<label class="fld" id="fNom"><span>Tu nombre</span><input id="iNom" autocomplete="given-name" placeholder="Para llamarte al recoger"></label>'+
+   '<label class="fld" id="fHora"><span>¿A qué hora pasas?</span><select id="iHora"></select></label>'+
+   '<div class="tot"><span>Total</span><b id="tt"></b></div>'+
+   '<a class="btn red send" id="snd" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Enviar pedido por WhatsApp</a>'+
+   '<p class="fine">Se abre WhatsApp con tu pedido escrito. Te confirmamos por ahí. Se paga en el local.</p>';
+  document.body.appendChild(sh);
+  var hs=sh.querySelector('#iHora');['Lo antes posible','En 30 minutos','En 45 minutos','En 1 hora'].forEach(function(t){var o=document.createElement('option');o.textContent=t;hs.appendChild(o)});
+  if(mesa)sh.querySelector('#iMesa').value=mesa;
+  function total(){var t=0,c=0;order.forEach(function(id){t+=cart[id].p*cart[id].q;c+=cart[id].q});return {t:t,c:c}}
+  function setMode(m){mode=m;sh.querySelectorAll('#seg button').forEach(function(b){b.classList.toggle('on',b.dataset.m===m)});sh.querySelector('#fMesa').hidden=m!=='mesa';sh.querySelector('#fHora').hidden=m!=='llevar';link()}
+  function link(){
+    var L=['Hola Buenazo! 👋 Quiero hacer un pedido:',''];
+    order.forEach(function(id){var x=cart[id];if(x.q)L.push('• '+x.q+' × '+x.n+' ('+eur(x.p*x.q)+')')});
+    L.push('','Total: '+eur(total().t));
+    if(mode==='mesa')L.push('📍 Mesa '+(sh.querySelector('#iMesa').value||'¿?'));else L.push('🥡 Para llevar · '+hs.value);
+    var nm=sh.querySelector('#iNom').value.trim();if(nm)L.push('Nombre: '+nm);
+    sh.querySelector('#snd').href='https://wa.me/'+TEL+'?text='+encodeURIComponent(L.join('\n'));
+  }
+  function render(){
+    var t=total();
+    order.forEach(function(id){var x=cart[id];x.btn.classList.toggle('in',x.q>0);x.btn.textContent=x.q>0?x.q:'+'});
+    bar.querySelector('#oc').textContent=t.c+(t.c===1?' plato':' platos');bar.querySelector('#ot').textContent=eur(t.t);
+    bar.classList.toggle('show',t.c>0);document.getElementById('waf').classList.toggle('hide',t.c>0);
+    var ol=sh.querySelector('#ol');ol.innerHTML='';
+    order.forEach(function(id){var x=cart[id];if(!x.q)return;var li=document.createElement('li');
+      li.innerHTML='<div class="n"></div><div class="qty"><button type="button" aria-label="Quitar uno">−</button><span></span><button type="button" aria-label="Añadir uno">+</button></div>';
+      li.querySelector('.n').textContent=x.n;var sm=document.createElement('small');sm.textContent=eur(x.p*x.q);li.querySelector('.n').appendChild(sm);
+      li.querySelector('.qty span').textContent=x.q;
+      var bs=li.querySelectorAll('.qty button');bs[0].onclick=function(){x.q--;render()};bs[1].onclick=function(){x.q++;render()};ol.appendChild(li)});
+    sh.querySelector('#tt').textContent=eur(t.t);link();
+    if(!t.c)close();
+  }
+  function bump(){bar.animate&&bar.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:260})}
+  function open(){sh.classList.add('show');bg.classList.add('show')}
+  function close(){sh.classList.remove('show');bg.classList.remove('show')}
+  bar.querySelector('#ov').onclick=open;bg.onclick=close;sh.querySelector('.x').onclick=close;
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  sh.querySelectorAll('#seg button').forEach(function(b){b.onclick=function(){setMode(b.dataset.m)}});
+  ['#iMesa','#iNom'].forEach(function(s){sh.querySelector(s).addEventListener('input',link)});hs.onchange=link;
+  setMode(mode);render();
+})();
+
+/* ---- juego: adivina el plato ---- */
+(function(){
+  var Q=[
+    {c:'Pescado crudo "cocinado" solo con limón, con cebolla morada, ají y batata.',o:['Ceviche','Causa limeña','Tamal'],a:0},
+    {c:'Ternera salteada al wok con cebolla y tomate… y lleva patatas fritas Y arroz.',o:['Ají de gallina','Lomo saltado','Arroz chaufa'],a:1},
+    {c:'Arroz frito al estilo chino-peruano, con huevo y un toque de soja.',o:['Arroz con mariscos','Mostrito','Arroz chaufa'],a:2},
+    {c:'Brochetas de corazón de res a la parrilla. Un clásico de la calle en Lima.',o:['Anticuchos','Papa rellena','Alitas'],a:0},
+    {c:'Pollo deshilachado en una crema amarilla de ají, servido con arroz.',o:['Tallarín saltado','Ají de gallina','Dúo limeño'],a:1}
+  ];
+  var el=document.getElementById('quiz'),i=0,res=[];
+  function dots(){return '<span class="dots">'+Q.map(function(_,k){return '<i class="'+(res[k]===true?'ok':res[k]===false?'ko':'')+'"></i>'}).join('')+'</span>'}
+  function show(){
+    if(i>=Q.length){var ok=res.filter(Boolean).length;
+      var msg=ok===5?'¡Eres más peruano que el ají amarillo! 🇵🇪':ok>=3?'Nada mal. Ahora toca probarlos todos.':'Pues ya sabes qué pedir para aprender 😄';
+      el.innerHTML='<div class="meta"><span>Resultado</span>'+dots()+'</div><div class="end"><div class="big">'+ok+'/5</div><p>'+msg+'</p><button class="btn red" type="button" id="again">Jugar otra vez</button></div>';
+      el.querySelector('#again').onclick=function(){i=0;res=[];show()};return}
+    var q=Q[i];el.innerHTML='<div class="meta"><span>Plato '+(i+1)+' de 5</span>'+dots()+'</div><div class="clue"></div><div class="opts"></div>';
+    el.querySelector('.clue').textContent=q.c;
+    q.o.forEach(function(t,k){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){
+      var bs=el.querySelectorAll('.opts button');bs.forEach(function(x){x.disabled=true});bs[q.a].classList.add('ok');if(k!==q.a)b.classList.add('ko');
+      res[i]=k===q.a;el.querySelector('.dots').outerHTML=dots();setTimeout(function(){i++;show()},900)};
+      el.querySelector('.opts').appendChild(b)});
+  }
+  show();
 })();
 </script>
 </body>

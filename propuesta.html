@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Propuesta para Buenazo! · Lace</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a2e'/%3E%3Ctext x='22' y='46' font-family='Georgia' font-size='38' fill='%23f5efe4'%3EL%3C/text%3E%3Ccircle cx='44' cy='42' r='5' fill='%23c8643b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Karla:wght@400;600;700&display=swap">
+<style>
+:root{--green:#1f3a2e;--green-2:#2c5140;--cream:#f5efe4;--terra:#c8643b;--ink:#17211c;--soft:#5d6a62;--line:rgba(23,33,28,.13);--red:#d62b1f;--aji:#f3b21b;
+  --fd:"Bricolage Grotesque",system-ui,sans-serif;--fb:"Karla",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 var(--fb);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:620px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--fd);font-weight:800;margin:0;letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
+.kick{font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;color:var(--terra)}
+
+header{background:var(--green);color:var(--cream);padding:calc(18px + env(safe-area-inset-top,0px)) 0 40px;border-radius:0 0 30px 30px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-size:1.25rem}
+.brand i{width:34px;height:34px;border-radius:10px;background:var(--cream);color:var(--green);display:grid;place-items:center;font-style:normal;font-family:Georgia,serif;font-size:1.3rem;position:relative}
+.brand i::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--terra);right:7px;bottom:8px}
+header .kick{color:#e9a27f;margin-top:34px;display:block}
+header h1{font-size:clamp(2.5rem,11vw,3.6rem);margin-top:10px}
+header h1 span{color:var(--aji)}
+header p{opacity:.85;margin:14px 0 0;max-width:34ch}
+
+.price{margin:-26px 0 0;background:#fff;border-radius:24px;padding:24px;box-shadow:0 20px 40px -24px rgba(23,33,28,.45);position:relative}
+.price .xmas{position:absolute;top:-14px;right:18px;background:var(--terra);color:#fff;font-weight:700;font-size:.8rem;padding:6px 12px;border-radius:999px;transform:rotate(3deg)}
+.price .n{font-family:var(--fd);font-weight:800;font-size:4.4rem;line-height:1;color:var(--green)}
+.price .n small{display:block;font-size:1.15rem;color:var(--soft);font-weight:600;margin-top:6px}
+.price ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.price li{background:var(--cream);border-radius:999px;padding:6px 12px;font-weight:700;font-size:.9rem}
+
+section{padding:44px 0 0}
+section h2{font-size:2rem;margin:6px 0 18px}
+.inc{display:grid;gap:12px}
+.it{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;background:#fff;border-radius:18px;padding:16px}
+.it .ic{width:48px;height:48px;border-radius:14px;background:var(--green);color:var(--cream);display:grid;place-items:center;font-size:1.4rem}
+.it b{display:block;font-size:1.05rem;line-height:1.25}
+.it span{display:block;color:var(--soft);font-size:.95rem;margin-top:3px}
+
+.phone{margin:6px auto 0;width:min(320px,86vw);aspect-ratio:9/19;border-radius:44px;border:10px solid #111;background:#111;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);position:relative}
+.phone iframe{border:0;width:390px;height:823px;transform-origin:0 0;position:absolute;left:0;top:0}
+.open{display:flex;justify-content:center;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:999px;border:2px solid var(--green);color:var(--green);background:transparent}
+.btn.fill{background:var(--green);color:var(--cream)}
+.btn.terra{background:var(--terra);border-color:var(--terra);color:#fff}
+
+.qr{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;background:var(--aji);border-radius:22px;padding:18px}
+.qr .tent{background:#fff;border-radius:14px;padding:10px 10px 8px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.15);transform:rotate(-2deg)}
+.qr .tent img{width:100%;display:block}
+.qr .tent b{display:block;font-family:"Arial Black",Impact,sans-serif;color:var(--red);font-size:1rem;line-height:1.1;margin-bottom:6px}
+.qr .tent small{display:block;font-weight:700;font-size:.72rem;margin-top:4px}
+.qr p{margin:0;font-weight:400;font-size:.98rem}
+.qr p b{font-family:var(--fd);font-size:1.3rem;display:block;margin-bottom:4px}
+
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font-family:var(--fd);font-weight:800;font-size:1.15rem}
+.steps b{display:block}
+.steps span{color:var(--soft);font-size:.95rem}
+
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ref{background:#fff;border-radius:18px;padding:16px;text-decoration:none}
+.ref b{display:block;font-family:var(--fd);font-size:1.15rem}
+.ref span{display:block;color:var(--soft);font-size:.88rem}
+.ref em{display:block;font-style:normal;color:var(--terra);font-weight:700;font-size:.78rem;margin-top:8px;word-break:break-all}
+
+.faq details{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--terra)}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:8px 0 0;color:var(--soft)}
+
+.close{margin:44px 0 0;background:var(--green);color:var(--cream);border-radius:30px 30px 0 0;padding:36px 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:center}
+.close h2{font-size:2.2rem}
+.close p{opacity:.85;margin:12px auto 22px;max-width:32ch}
+.close .btn{border-color:var(--cream)}
+.close small{display:block;margin-top:18px;opacity:.6}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="w">
+    <div class="brand"><i>L</i>Lace</div>
+    <span class="kick">Propuesta para</span>
+    <h1>La web de Buenazo<span>!</span></h1>
+    <p>Para que quien os busque en Google vea la carta, sepa si estáis abiertos y os pida directamente por WhatsApp.</p>
+  </div>
+</header>
+
+<main class="w">
+  <div class="price">
+    <span class="xmas">🎄 Oferta de Navidad</span>
+    <div class="n">200 € <small>pago único</small></div>
+    <ul><li>Sin cuotas al mes</li><li>Sin permanencia</li><li>Cambios incluidos</li></ul>
+  </div>
+
+  <section>
+    <span class="kick">Pruébala tú mismo</span>
+    <h2>Ya está hecha. Es la vuestra.</h2>
+    <div class="phone" id="phone"><iframe src="./" title="Web de Buenazo! en un móvil" loading="lazy"></iframe></div>
+    <div class="open"><a class="btn fill" href="./" target="_blank" rel="noopener">Abrirla en grande ↗</a></div>
+  </section>
+
+  <section>
+    <span class="kick">Qué incluyen los 200 €</span>
+    <h2>Todo, hecho y funcionando</h2>
+    <div class="inc">
+      <div class="it"><div class="ic">📋</div><div><b>Vuestra carta completa, con precios</b><span>Entrantes, marinos, criollos y dúos, con pestañas para saltar de una sección a otra.</span></div></div>
+      <div class="it"><div class="ic">🥡</div><div><b>Pedidos para llevar por WhatsApp</b><span>El cliente marca los platos y os llega el pedido escrito, con el total y la hora a la que pasa. Sin apps y sin comisiones.</span></div></div>
+      <div class="it"><div class="ic">🍽️</div><div><b>QR en cada mesa</b><span>Escanean, ven la carta y piden desde la mesa. El pedido os llega con el número de mesa. Os damos los carteles listos para imprimir.</span></div></div>
+      <div class="it"><div class="ic">🎲</div><div><b>Juego mientras esperan</b><span>"¿Cuánto sabes de cocina peruana?" Entretiene a la mesa y les abre el apetito.</span></div></div>
+      <div class="it"><div class="ic">🟢</div><div><b>Abierto / cerrado en directo</b><span>Se actualiza sola con vuestro horario. Nadie se planta un martes con la persiana bajada.</span></div></div>
+      <div class="it"><div class="ic">⭐</div><div><b>Vuestras reseñas de Google y el mapa</b><span>El 4,6 de 57 opiniones bien a la vista, y cómo llegar con un toque.</span></div></div>
+      <div class="it"><div class="ic">🌐</div><div><b>Dominio propio</b><span>Una dirección vuestra (tipo buenazohoyo.com), puesta también en vuestra ficha de Google Maps.</span></div></div>
+      <div class="it"><div class="ic">✏️</div><div><b>Cambios de carta, precios y horario</b><span>Nos mandáis un WhatsApp y lo cambiamos. Incluido.</span></div></div>
+      <div class="it"><div class="ic">⚖️</div><div><b>Aviso legal y privacidad</b><span>La parte legal que tiene que llevar cualquier web, ya puesta.</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="kick">Pruébalo ahora</span>
+    <h2>Escanea la mesa 4</h2>
+    <div class="qr">
+      <div class="tent"><b>Buenazo!</b><img src="img/qr-mesa-4.svg" alt="Código QR de prueba de la mesa 4"><small>Mesa 4 · Carta y pedidos</small></div>
+      <p><b>Así quedaría en cada mesa.</b>Apunta con la cámara del móvil: se abre la carta y el pedido sale ya marcado como mesa 4.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="kick">Cómo lo hacemos</span>
+    <h2>En dos días, online</h2>
+    <ol class="steps">
+      <li><div><b>Hoy: nos dais el sí</b><span>Y nos pasáis la carta al día y un par de fotos que os gusten.</span></div></li>
+      <li><div><b>En 48 horas: publicada</b><span>Con vuestro dominio y conectada a vuestra ficha de Google.</span></div></li>
+      <li><div><b>Os dejamos los QR de mesa</b><span>Listos para imprimir y poner en cada mesa.</span></div></li>
+      <li><div><b>Pagáis cuando la veáis publicada</b><span>Por Bizum o transferencia. Y a partir de ahí, cualquier cambio, por WhatsApp.</span></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <span class="kick">Bares de la zona que ya la tienen</span>
+    <h2>Vecinos, no promesas</h2>
+    <div class="refs">
+      <a class="ref" href="https://laparadadehoyo.com" target="_blank" rel="noopener"><b>La Parada</b><span>Hoyo de Manzanares</span><em>laparadadehoyo.com ↗</em></a>
+      <a class="ref" href="https://barelquilombo.com" target="_blank" rel="noopener"><b>El Quilombo</b><span>El Boalo · empanadas</span><em>barelquilombo.com ↗</em></a>
+    </div>
+  </section>
+
+  <section class="faq">
+    <span class="kick">Preguntas</span>
+    <h2>Lo que suele preguntarse</h2>
+    <details><summary>¿Hay que pagar algo cada mes?</summary><p>No. Son 200 € una vez. Sin cuotas ni permanencia.</p></details>
+    <details><summary>¿Y si cambio la carta o los precios?</summary><p>Nos mandáis un WhatsApp con el cambio y lo subimos. Está incluido.</p></details>
+    <details><summary>¿Tengo que instalar algo o aprender a usarla?</summary><p>Nada. Los pedidos os llegan al WhatsApp que ya usáis, al 640 90 16 74.</p></details>
+    <details><summary>¿Los pedidos llevan comisión, como Glovo o Just Eat?</summary><p>No. El pedido va directo de vuestro cliente a vuestro WhatsApp. Lo que cobréis es todo vuestro.</p></details>
+  </section>
+</main>
+
+<div class="close">
+  <div class="w">
+    <h2>¿La dejamos publicada?</h2>
+    <p>Si os gusta, en dos días la tenéis funcionando con vuestro dominio.</p>
+    <a class="btn terra" href="https://wa.me/34614443890?text=Hola%20Lace%2C%20somos%20Buenazo!%20Queremos%20la%20web." target="_blank" rel="noopener">Decir que sí por WhatsApp</a>
+    <small>Lace · lacedev.com · WhatsApp 614 44 38 90</small>
+  </div>
+</div>
+
+<script>
+(function(){
+  var ph=document.getElementById('phone'),fr=ph.querySelector('iframe');
+  function fit(){var s=ph.clientWidth/390;fr.style.transform='scale('+s+')';fr.style.height=(ph.clientHeight/s)+'px'}
+  fit();addEventListener('resize',fit);
+})();
+</script>
+</body>
+</html>
