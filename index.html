@@ -337,6 +337,58 @@ h2{font-size:clamp(2.6rem,9vw,4.2rem);line-height:.95}
 .meta-row .stars{color:var(--aji);font-size:.9rem;letter-spacing:1px}
 .meta-row .live i{flex:none}
 @media (max-width:380px){.meta-row b{font-size:.88rem}.meta-row small{font-size:.7rem}.meta-row .live,.meta-row .rating{padding:8px 9px;gap:8px}.meta-row .stars{font-size:.8rem}}
+
+/* ---- v3: juego con animaciones ligeras ---- */
+.card{position:relative;overflow:hidden;padding:22px 20px 20px;min-height:400px;border-radius:22px}
+.qtop{display:flex;justify-content:space-between;align-items:center;position:relative}
+.qn{font-family:var(--f-display);text-transform:uppercase;font-size:1.05rem;letter-spacing:.04em}
+.qn b{font-weight:400;color:var(--red);font-size:1.5rem}
+.qs{background:var(--ink);color:var(--aji);font-weight:800;border-radius:999px;padding:5px 12px;font-size:.9rem}
+.plus{position:absolute;right:62px;top:0;font-family:var(--f-display);font-size:1.6rem;color:var(--lime);animation:plus .9s ease-out forwards;pointer-events:none}
+@keyframes plus{0%{opacity:0;transform:translateY(10px) scale(.6)}25%{opacity:1;transform:translateY(-6px) scale(1.15)}100%{opacity:0;transform:translateY(-34px)}}
+.qbar{height:8px;border-radius:99px;background:var(--line);margin:12px 0 4px;overflow:hidden}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--aji),var(--red));border-radius:99px;transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.qbody{display:flex;flex-direction:column;flex:1;animation:qin .35s ease-out}
+.qbody.out{animation:qout .26s ease-in forwards}
+@keyframes qin{from{opacity:0;transform:translateX(28px)}}
+@keyframes qout{to{opacity:0;transform:translateX(-28px)}}
+.card .clue{font-size:1.5rem;margin:14px 0 16px;text-transform:none}
+.opts button{display:flex;align-items:center;gap:12px;padding:10px 12px;box-shadow:0 4px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .2s}
+.opts button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+.opts button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.opts .lt{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--aji);color:var(--ink);font-family:var(--f-display);font-size:1rem}
+.opts .tx{flex:1}
+.opts .mk{font-size:1.2rem;font-weight:900}
+.opts button.ok{background:var(--lime);border-color:var(--ink);color:#fff;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.opts button.ok .lt{background:#fff}
+.opts button.ko{background:var(--red);border-color:var(--ink);color:#fff;animation:nope .4s}
+.opts button.ko .lt{background:#fff}
+.opts button:disabled:not(.ok):not(.ko){opacity:.45}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes nope{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.card.shake{animation:cshake .45s}
+@keyframes cshake{25%{transform:rotate(-.8deg)}75%{transform:rotate(.6deg)}}
+.card .fact{position:relative;overflow:hidden;margin:14px 0 0;padding:10px 14px 12px;border-radius:14px;font-weight:600;font-size:.92rem;color:var(--ink);display:flex;flex-direction:column;gap:2px;animation:fin .3s}
+.card .fact.g{background:#e7f2da}.card .fact.b{background:#fbe1dc}
+.card .fact b{font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:1.1rem}
+.card .fact.g b{color:var(--lime)}.card .fact.b b{color:var(--red)}
+.card .fact .tm{position:absolute;left:0;bottom:0;height:4px;width:100%;background:currentColor;opacity:.25;transform-origin:left;animation:tm 2.6s linear forwards}
+@keyframes tm{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.cf{position:absolute;width:9px;height:13px;border-radius:2px;pointer-events:none;z-index:5;animation:cf 1s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes cf{0%{transform:translate(-50%,-50%) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y) + 70px)) rotate(var(--r));opacity:0}}
+.card .end{display:flex;flex-direction:column;align-items:center;margin:auto 0;padding-top:8px;animation:qin .35s ease-out}
+.end .emo{font-size:3rem;line-height:1;animation:bounce .7s cubic-bezier(.3,1.6,.5,1)}
+.end .emo.sad{animation:wob 1s ease-in-out}
+@keyframes bounce{0%{transform:scale(0) rotate(-20deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.card .end .big{font-size:4.2rem;margin-top:6px}
+.stars5{display:flex;gap:6px;font-size:1.8rem;margin:2px 0 4px}
+.stars5 i{font-style:normal;color:var(--line);animation:star .4s cubic-bezier(.3,1.7,.5,1) both}
+.stars5 i.on{color:var(--aji);-webkit-text-stroke:1.5px var(--ink)}
+@keyframes star{from{transform:scale(0) rotate(-90deg)}}
+.card .end p{text-align:center;font-weight:700}
+.card .end .ctas.duo{width:100%}
+@media (prefers-reduced-motion:reduce){.card *,.card{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -642,18 +694,39 @@ h2{font-size:clamp(2.6rem,9vw,4.2rem);line-height:.95}
     {c:'Brochetas de corazón de res a la parrilla. Un clásico de la calle en Lima.',o:['Anticuchos','Papa rellena','Alitas'],a:0,f:'Aquí los tienes de entrante, 12,50 €.'},
     {c:'Pollo deshilachado en una crema amarilla de ají, servido con arroz.',o:['Tallarín saltado','Ají de gallina','Dúo limeño'],a:1,f:'Y si lo quieres con chaufa, pide el dúo limeño.'}
   ];
-  var el=document.getElementById('quiz'),i=0,res=[];
-  function dots(){return '<span class="dots">'+Q.map(function(_,k){return '<i class="'+(res[k]===true?'ok':res[k]===false?'ko':'')+'"></i>'}).join('')+'</span>'}
+  var el=document.getElementById('quiz'),i=0,res=[],L='ABC',C=['#f2b31c','#fff','#5b8c2a','#d82a29','#1b1715'];
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function hits(){return res.filter(Boolean).length}
+  function burst(x,y,n,host){if(RM)return;host=host||el;for(var k=0;k<n;k++){var p=document.createElement('i');p.className='cf';var an=Math.random()*Math.PI*2,d=60+Math.random()*90;
+    p.style.cssText='left:'+x+'px;top:'+y+'px;background:'+C[k%C.length]+';--x:'+Math.cos(an)*d+'px;--y:'+(Math.sin(an)*d-40)+'px;--r:'+(Math.random()*720-360)+'deg;animation-delay:'+(Math.random()*.08)+'s';
+    host.appendChild(p);setTimeout(function(q){return function(){q.remove()}}(p),1100)}}
+  function head(){return '<div class="qtop"><span class="qn">Plato <b>'+Math.min(i+1,5)+'</b>/5</span><span class="qs">⭐ '+hits()+'</span></div><div class="qbar"><i style="width:'+(i/Q.length*100)+'%"></i></div>'}
+  function end(){var ok=hits();
+    var msg=ok===5?'¡Eres más peruano que el ají amarillo!':ok>=3?'Nada mal. Ahora toca probarlos todos.':'Pues ya sabes qué pedir para aprender.';
+    var emo=ok===5?'🏆':ok>=3?'🔥':'🌶️';
+    el.innerHTML=head().replace('Plato <b>5</b>/5','Resultado')+'<div class="end"><div class="emo'+(ok<3?' sad':'')+'">'+emo+'</div><div class="big"><span id="cnt">0</span>/5</div><div class="stars5">'+Q.map(function(_,k){return '<i class="'+(res[k]?'on':'')+'" style="animation-delay:'+(.15+k*.12)+'s">★</i>'}).join('')+'</div><p>'+msg+'</p><div class="ctas duo"><button class="btn red" type="button" id="again">Jugar otra vez</button><a class="btn" href="#carta">Ir a la carta</a></div></div>';
+    el.querySelector('.qbar i').style.width='100%';
+    var c=el.querySelector('#cnt'),n=0;(function up(){c.textContent=n;if(n<ok){n++;setTimeout(up,RM?0:140)}})();
+    if(ok>=3){var r=el.getBoundingClientRect();setTimeout(function(){burst(r.width*.3,90,14);burst(r.width*.7,90,14)},250)}
+    el.querySelector('#again').onclick=function(){i=0;res=[];show()}}
   function show(){
-    if(i>=Q.length){var ok=res.filter(Boolean).length;
-      var msg=ok===5?'¡Eres más peruano que el ají amarillo! 🇵🇪':ok>=3?'Nada mal. Ahora toca probarlos todos.':'Pues ya sabes qué pedir para aprender 😄';
-      el.innerHTML='<div class="meta"><span>Resultado</span>'+dots()+'</div><div class="end"><div class="big">'+ok+'/5</div><p>'+msg+'</p><div class="ctas" style="justify-content:center"><button class="btn red" type="button" id="again">Jugar otra vez</button><a class="btn" href="#carta">Ir a la carta</a></div></div>';
-      el.querySelector('#again').onclick=function(){i=0;res=[];show()};return}
-    var q=Q[i];el.innerHTML='<div class="meta"><span>Plato '+(i+1)+' de 5</span>'+dots()+'</div><div class="clue"></div><div class="opts"></div>';
+    el.classList.remove('shake');
+    if(i>=Q.length)return end();
+    var q=Q[i];el.innerHTML=head()+'<div class="qbody"><div class="clue"></div><div class="opts"></div></div>';
     el.querySelector('.clue').textContent=q.c;
-    q.o.forEach(function(t,k){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){
-      var bs=el.querySelectorAll('.opts button');bs.forEach(function(x){x.disabled=true});bs[q.a].classList.add('ok');if(k!==q.a)b.classList.add('ko');
-      res[i]=k===q.a;el.querySelector('.dots').outerHTML=dots();var f=document.createElement('p');f.className='fact';f.textContent=(k===q.a?'✅ ':'❌ Era '+q.o[q.a]+'. ')+q.f;el.querySelector('.opts').after(f);setTimeout(function(){i++;show()},2200)};
+    q.o.forEach(function(t,k){var b=document.createElement('button');b.type='button';b.innerHTML='<span class="lt">'+L[k]+'</span><span class="tx"></span><span class="mk"></span>';b.querySelector('.tx').textContent=t;
+      b.onclick=function(){
+        var bs=el.querySelectorAll('.opts button'),good=k===q.a;bs.forEach(function(x){x.disabled=true});
+        bs[q.a].classList.add('ok');bs[q.a].querySelector('.mk').textContent='✓';
+        res[i]=good;
+        if(good){var r=b.getBoundingClientRect(),cr=el.getBoundingClientRect();burst(r.left-cr.left+r.width/2,r.top-cr.top+r.height/2,16);
+          var pl=document.createElement('span');pl.className='plus';pl.textContent='+1';el.querySelector('.qtop').appendChild(pl)}
+        else{b.classList.add('ko');b.querySelector('.mk').textContent='✗';el.classList.add('shake')}
+        el.querySelector('.qs').textContent='⭐ '+hits();
+        var f=document.createElement('div');f.className='fact '+(good?'g':'b');
+        f.innerHTML='<b>'+(good?'¡Buenazo!':'¡Casi! Era '+q.o[q.a]+'.')+'</b><span></span><i class="tm"></i>';f.querySelector('span').textContent=q.f;
+        el.querySelector('.opts').after(f);
+        setTimeout(function(){var bd=el.querySelector('.qbody');if(bd&&!RM){bd.classList.add('out');setTimeout(function(){i++;show()},260)}else{i++;show()}},2600)};
       el.querySelector('.opts').appendChild(b)});
   }
   show();
