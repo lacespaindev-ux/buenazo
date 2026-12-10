@@ -319,6 +319,24 @@ h2{font-size:clamp(2.6rem,9vw,4.2rem);line-height:.95}
 @media (max-width:380px){.ctas.duo .btn{font-size:.92rem}.ctas.duo .btn svg{display:none}}
 .card .clue{font-family:var(--f-body);font-weight:800;font-size:1.3rem;line-height:1.3}
 .card .end .big{font-family:var(--f-display)}
+
+/* ---- v3: cabecera fija con logo, titular, fichas emparejadas ---- */
+.at-top .brand{opacity:1;pointer-events:auto}
+.brand img{height:44px}
+.hero .kicker{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:var(--aji);margin:0 0 12px}
+.hero h1{font-size:clamp(2.6rem,10.5vw,5.4rem);line-height:.92;color:#fff;margin:0 0 18px;transform:none;max-width:15ch;letter-spacing:.005em}
+.hero h1 span{color:var(--aji)}
+.meta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px;margin-bottom:10px}
+.meta-row .live,.meta-row .rating{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;height:100%;margin:0;width:100%;min-height:54px;border-radius:14px;padding:8px 12px;gap:10px;justify-content:flex-start;border:0;box-sizing:border-box}
+.meta-row .live{background:#fff;color:var(--ink)}
+.meta-row .rating{background:var(--ink);color:#fff}
+.meta-row span{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.meta-row b{font-weight:800;font-size:.95rem;white-space:nowrap}
+.meta-row .rating>b{font-family:var(--f-display);font-weight:400;font-size:1.7rem;line-height:1}
+.meta-row small{font-size:.76rem;font-weight:600;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta-row .stars{color:var(--aji);font-size:.9rem;letter-spacing:1px}
+.meta-row .live i{flex:none}
+@media (max-width:380px){.meta-row b{font-size:.88rem}.meta-row small{font-size:.7rem}.meta-row .live,.meta-row .rating{padding:8px 9px;gap:8px}.meta-row .stars{font-size:.8rem}}
 </style>
 </head>
 <body>
@@ -357,12 +375,12 @@ h2{font-size:clamp(2.6rem,9vw,4.2rem);line-height:.95}
   <section class="hero">
     <div class="wrap">
       <div class="hero-txt">
-        <h1><img src="img/logo.png" alt="Buenazo!" width="857" height="251" fetchpriority="high"></h1>
-        <p class="sub">Cocina peruana en la Plaza de la Iglesia de Hoyo de Manzanares</p>
+        <p class="kicker">Plaza de la Iglesia, 7 · Hoyo</p>
+        <h1>Cocina <span>peruana</span> en el centro de Hoyo</h1>
         <p class="lede">Ceviche, lomo saltado, ají de gallina y arroz chaufa como en Lima. Desde las 8:30, café y bocadillos. Para comer aquí, para llevar o a domicilio.</p>
         <div class="meta-row">
-          <div class="live" id="live"><i></i><span>Abierto hoy</span></div>
-          <a class="rating" href="#opiniones"><b>4,6</b><span class="stars">★★★★★</span><span>58 reseñas</span></a>
+          <div class="live" id="live"><i></i><span><b>Abierto hoy</b><small>desde las 8:30</small></span></div>
+          <a class="rating" href="#opiniones"><b>4,6</b><span><span class="stars">★★★★★</span><small>58 reseñas en Google</small></span></a>
         </div>
         <div class="ctas duo">
           <a class="btn wa" href="https://wa.me/34640901674?text=Hola%2C%20quer%C3%ADa%20reservar%20en%20Buenazo!" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Reservar</a>
@@ -524,7 +542,7 @@ h2{font-size:clamp(2.6rem,9vw,4.2rem);line-height:.95}
 })();
 
 /* ---- logo de cabecera: aparece al bajar ---- */
-(function(){var h=document.querySelector('.hero h1');function t(){document.body.classList.toggle('at-top',h.getBoundingClientRect().bottom>70)}addEventListener('scroll',t,{passive:true});t()})();
+
 /* ---- estado en directo (hora de Madrid) ---- */
 (function(){
   var H={0:[510,1440],1:[600,1440],2:null,3:[510,1440],4:[510,1440],5:[510,1440],6:[510,1440]};
@@ -533,10 +551,10 @@ h2{font-size:clamp(2.6rem,9vw,4.2rem);line-height:.95}
   function hm(m){var h=Math.floor(m/60)%24,mm=m%60;return h+':'+(mm<10?'0':'')+mm}
   function upd(){
     var el=document.getElementById('live');if(!el)return;var n=now(),h=H[n.d],txt,open=false;
-    if(h&&n.m>=h[0]&&n.m<h[1]){open=true;txt='Abierto ahora · hasta las 00:00'}
-    else if(h&&n.m<h[0]){txt='Cerrado · abrimos hoy a las '+hm(h[0])}
-    else{for(var i=1;i<8;i++){var d=(n.d+i)%7;if(H[d]){txt='Cerrado · abrimos el '+(i===1?'mañana':names[d])+' a las '+hm(H[d][0]);break}}}
-    el.classList.toggle('off',!open);el.querySelector('span').textContent=txt;
+    if(h&&n.m>=h[0]&&n.m<h[1]){open=true;txt=['Abierto ahora','hasta las 00:00']}
+    else if(h&&n.m<h[0]){txt=['Cerrado ahora','abrimos hoy a las '+hm(h[0])]}
+    else{for(var i=1;i<8;i++){var d=(n.d+i)%7;if(H[d]){txt=['Cerrado ahora','abrimos '+(i===1?'mañana':'el '+names[d])+' a las '+hm(H[d][0])];break}}}
+    el.classList.toggle('off',!open);var sp=el.querySelector('span');sp.innerHTML='';var b=document.createElement('b');b.textContent=txt[0];var sm=document.createElement('small');sm.textContent=txt[1];sp.appendChild(b);sp.appendChild(sm);
   }
   upd();setInterval(upd,60000);
 })();
