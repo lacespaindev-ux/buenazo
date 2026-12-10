@@ -522,7 +522,7 @@ footer .legal{display:flex;gap:16px;flex-wrap:wrap}
   var hs=sh.querySelector('#iHora');['Lo antes posible','En 30 minutos','En 45 minutos','En 1 hora'].forEach(function(t){var o=document.createElement('option');o.textContent=t;hs.appendChild(o)});
   if(mesa)sh.querySelector('#iMesa').value=mesa;
   function total(){var t=0,c=0;order.forEach(function(id){t+=cart[id].p*cart[id].q;c+=cart[id].q});return {t:t,c:c}}
-  function setMode(m){mode=m;sh.querySelectorAll('#seg button').forEach(function(b){b.classList.toggle('on',b.dataset.m===m)});sh.querySelector('#fMesa').hidden=m!=='mesa';sh.querySelector('#fHora').hidden=m!=='llevar';link()}
+  function setMode(m){mode=m;sh.querySelectorAll('#seg button').forEach(function(b){b.classList.toggle('on',b.dataset.m===m)});sh.querySelector('#fMesa').hidden=m!=='mesa';sh.querySelector('#fHora').hidden=m!=='llevar';sh.querySelector('#iNom').placeholder=m==='mesa'?'Opcional':'Para llamarte al recoger';link()}
   function link(){
     var L=['Hola Buenazo! 👋 Quiero hacer un pedido:',''];
     order.forEach(function(id){var x=cart[id];if(x.q)L.push('• '+x.q+' × '+x.n+' ('+eur(x.p*x.q)+')')});
