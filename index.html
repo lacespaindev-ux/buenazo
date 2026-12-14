@@ -437,6 +437,15 @@ body.has-order footer .wrap{padding-bottom:calc(110px + env(safe-area-inset-bott
 .fav small{display:block;color:var(--red);font-size:1rem;margin-top:2px}
 .favs-note{margin:16px 0 0;font-size:.8rem;opacity:.65}
 @media (max-width:880px){.fav-grid{grid-template-columns:1fr 1fr;gap:12px}.fav span{font-size:.92rem}}
+/* ---- portada con Machu Picchu de fondo (imagen hecha con IA) ---- */
+.hero{background:#2a0d08 url(img/machu-picchu.jpg) center 45%/cover no-repeat;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(32,8,4,.93) 0%,rgba(32,8,4,.78) 38%,rgba(32,8,4,.15) 68%,rgba(32,8,4,0) 100%)}
+.hero .wrap{grid-template-columns:minmax(0,600px);justify-content:start;min-height:min(640px,calc(100svh - 70px));align-content:center}
+@media (max-width:880px){
+  .hero{background-position:70% top;background-size:auto 108vw}
+  .hero::before{background:linear-gradient(180deg,rgba(32,8,4,0) 0,rgba(32,8,4,0) 58vw,rgba(42,13,8,.82) 84vw,#2a0d08 106vw)}
+  .hero .wrap{grid-template-columns:1fr;min-height:0;align-content:start;padding-top:74vw}
+}
 </style>
 <script>try{if(sessionStorage.getItem("bzIntro"))document.documentElement.className+=" seen";else sessionStorage.setItem("bzIntro","1")}catch(e){}</script>
 </head>
@@ -492,10 +501,6 @@ body.has-order footer .wrap{padding-bottom:calc(110px + env(safe-area-inset-bott
           <a class="btn wa" data-res href="https://wa.me/34640901674?text=Hola%2C%20quer%C3%ADa%20reservar%20en%20Buenazo!" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Reservar</a>
           <a class="btn light" href="#carta">Hacer un pedido</a>
         </div>
-      </div>
-      <div class="hero-pics">
-        <img class="a" src="img/ceviche.jpg" alt="Ceviche, imagen orientativa" style="object-position:62% 60%">
-        <img class="b" src="img/local-v3.jpg" alt="Barra y comedor de Buenazo! en la Plaza de la Iglesia">
       </div>
     </div>
   </section>
