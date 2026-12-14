@@ -457,8 +457,8 @@ body.has-order footer .wrap{padding-bottom:calc(110px + env(safe-area-inset-bott
         </div>
       </div>
       <div class="hero-pics">
-        <img class="a" src="img/local-v2.jpg" alt="Barra y comedor de Buenazo! en la Plaza de la Iglesia">
-        <img class="b" src="img/desayuno-v2.jpg" alt="Café y bocadillo de carne en una mesa de Buenazo!">
+        <img class="a" src="img/escabeche-v2.jpg" alt="Escabeche de pollo de Buenazo!">
+        <img class="b" src="img/local-v2.jpg" alt="Barra y comedor de Buenazo! en la Plaza de la Iglesia">
       </div>
     </div>
   </section>
@@ -698,8 +698,8 @@ body.has-order footer .wrap{padding-bottom:calc(110px + env(safe-area-inset-bott
     sh.querySelector('#tt').textContent=eur(t.t);link();
     if(!t.c)close();
   }
-  function waf(){var w=document.getElementById('waf'),h=innerHeight,cov=false;['carta','juego'].forEach(function(id){var r=document.getElementById(id).getBoundingClientRect();if(r.top<h-40&&r.bottom>h-90)cov=true});w.classList.toggle('hide',cov||!!window.__hasOrder)}
-  addEventListener('scroll',function(){requestAnimationFrame(waf)},{passive:true});
+  function waf(){var w=document.getElementById('waf'),h=innerHeight,cov=false;[document.querySelector('.hero'),document.getElementById('carta'),document.getElementById('juego'),document.querySelector('footer')].forEach(function(el){var r=el.getBoundingClientRect();if(r.top<h-40&&r.bottom>h-90)cov=true});w.classList.toggle('hide',cov||!!window.__hasOrder)}
+  addEventListener('scroll',function(){requestAnimationFrame(waf)},{passive:true});waf();
   function bump(){bar.animate&&bar.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:260})}
   function open(){sh.classList.add('show');bg.classList.add('show')}
   function close(){sh.classList.remove('show');bg.classList.remove('show')}
