@@ -406,9 +406,46 @@ body.has-order footer .wrap{padding-bottom:calc(110px + env(safe-area-inset-bott
 .send.off{opacity:.45;pointer-events:none}
 .tel{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--aji)}
 @media (max-width:880px){.hero-pics .b{aspect-ratio:4/3}}
+
+/* Animación de entrada */
+.intro{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:26px;background:var(--red);color:#fff;animation:intro-up .7s cubic-bezier(.77,0,.18,1) 2s forwards}
+.intro::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(135deg,var(--red) 50%,transparent 50%) 0 0/24px 100%,linear-gradient(225deg,var(--red) 50%,transparent 50%) 0 0/24px 100%}
+.intro-orbit{position:relative;width:250px;height:250px;display:grid;place-items:center}
+.intro-orbit img{width:200px;animation:intro-pop .8s cubic-bezier(.3,1.7,.45,1) .15s both}
+.intro-ring{position:absolute;inset:0;border:2px dashed rgba(255,255,255,.4);border-radius:50%;animation:intro-spin 6s linear infinite}
+.intro-ring i{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--aji);box-shadow:0 0 16px rgba(243,178,27,.8)}
+.intro-ring i:nth-child(1){top:-9px;left:calc(50% - 9px)}
+.intro-ring i:nth-child(2){bottom:28px;left:14px;background:#8fbf3a;box-shadow:0 0 16px rgba(143,191,58,.8)}
+.intro-ring i:nth-child(3){bottom:28px;right:14px;background:#fff;box-shadow:0 0 16px rgba(255,255,255,.8)}
+.intro-bar{width:160px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden}
+.intro-bar b{display:block;height:100%;background:var(--aji);transform-origin:left;animation:intro-fill 1.7s cubic-bezier(.4,0,.2,1) .2s both}
+.intro p{margin:0;font-family:var(--f-display);font-size:1.15rem;letter-spacing:.12em;text-transform:uppercase}
+.seen .intro{display:none}
+@keyframes intro-up{to{transform:translateY(calc(-100% - 20px));visibility:hidden}}
+@keyframes intro-pop{from{opacity:0;transform:scale(.3) rotate(-18deg)}to{opacity:1;transform:none}}
+@keyframes intro-spin{to{transform:rotate(360deg)}}
+@keyframes intro-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.intro{display:none}}
+/* Platos con foto */
+.favs{padding-block:54px 10px}
+.favs h2{font-size:clamp(2.2rem,6vw,3.4rem);text-transform:uppercase;line-height:1}
+.fav-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.fav{display:block;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 5px 0 var(--ink);transition:transform .25s}
+.fav:hover{transform:translateY(-4px) rotate(-1deg)}
+.fav img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:60% 60%}
+.fav span{display:block;padding:10px 12px 12px;font-weight:800;line-height:1.25}
+.fav small{display:block;color:var(--red);font-size:1rem;margin-top:2px}
+.favs-note{margin:16px 0 0;font-size:.8rem;opacity:.65}
+@media (max-width:880px){.fav-grid{grid-template-columns:1fr 1fr;gap:12px}.fav span{font-size:.92rem}}
 </style>
+<script>try{if(sessionStorage.getItem("bzIntro"))document.documentElement.className+=" seen";else sessionStorage.setItem("bzIntro","1")}catch(e){}</script>
 </head>
 <body>
+<div class="intro" aria-hidden="true">
+  <div class="intro-orbit"><div class="intro-ring"><i></i><i></i><i></i></div><img src="img/logo.png" alt=""></div>
+  <div class="intro-bar"><b></b></div>
+  <p>Calentando la cocina</p>
+</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.2 1.5Z"/></symbol>
@@ -457,7 +494,7 @@ body.has-order footer .wrap{padding-bottom:calc(110px + env(safe-area-inset-bott
         </div>
       </div>
       <div class="hero-pics">
-        <img class="a" src="img/escabeche-v2.jpg" alt="Escabeche de pollo de Buenazo!">
+        <img class="a" src="img/ceviche.jpg" alt="Ceviche, imagen orientativa" style="object-position:62% 60%">
         <img class="b" src="img/local-v2.jpg" alt="Barra y comedor de Buenazo! en la Plaza de la Iglesia">
       </div>
     </div>
@@ -468,6 +505,19 @@ body.has-order footer .wrap{padding-bottom:calc(110px + env(safe-area-inset-bott
     <span>Ceviche</span><span>Lomo saltado</span><span>Ají de gallina</span><span>Arroz chaufa</span><span>Anticuchos</span><span>Causa limeña</span><span>Pan con lomo</span><span>Menú del día</span>
   </div></div>
   <div class="ticker-edge" aria-hidden="true"></div>
+
+  <section class="favs">
+    <div class="wrap">
+      <h2>Los favoritos</h2>
+      <div class="fav-grid">
+        <a class="fav" href="#carta"><img src="img/ceviche.jpg" alt="Ceviche de pescado, imagen orientativa" loading="lazy" width="1400" height="933"><span>Ceviche de pescado<small>18,50 €</small></span></a>
+        <a class="fav" href="#carta"><img src="img/lomo-saltado.jpg" alt="Lomo saltado, imagen orientativa" loading="lazy" width="1400" height="933"><span>Lomo saltado<small>19,50 €</small></span></a>
+        <a class="fav" href="#carta"><img src="img/aji-gallina.jpg" alt="Ají de gallina, imagen orientativa" loading="lazy" width="1400" height="933"><span>Ají de gallina<small>19,50 €</small></span></a>
+        <a class="fav" href="#carta"><img src="img/anticuchos.jpg" alt="Anticuchos, imagen orientativa" loading="lazy" width="1400" height="933"><span>Anticuchos<small>12,50 €</small></span></a>
+      </div>
+      <p class="favs-note">Imágenes orientativas.</p>
+    </div>
+  </section>
 
   <section class="carta" id="carta">
     <div class="wrap">
