@@ -1,809 +1,738 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Buenazo! · Cocina peruana en Hoyo de Manzanares</title>
-<meta name="description" content="Buenazo! Bar Restaurante: cocina peruana auténtica en la Plaza de la Iglesia de Hoyo de Manzanares. Ceviche, lomo saltado, arroz chaufa y desayunos.">
-<meta property="og:title" content="Buenazo! · Cocina peruana en Hoyo de Manzanares">
-<meta property="og:description" content="Ceviche, lomo saltado, ají de gallina y arroz chaufa en la Plaza de la Iglesia.">
-<meta property="og:image" content="https://lacespaindev-ux.github.io/buenazo/img/local-v2.jpg">
-<meta property="og:type" content="restaurant">
-<meta property="og:locale" content="es_ES">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Buenazo! Bar Restaurante","servesCuisine":"Peruana","priceRange":"€€","telephone":"+34 640 90 16 74","image":"https://lacespaindev-ux.github.io/buenazo/img/local-v2.jpg","url":"https://lacespaindev-ux.github.io/buenazo/","address":{"@type":"PostalAddress","streetAddress":"Pl. de la Iglesia, 7","addressLocality":"Hoyo de Manzanares","postalCode":"28240","addressRegion":"Madrid","addressCountry":"ES"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"10:00","closes":"23:59"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:30","closes":"23:59"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.6","reviewCount":"58"},"acceptsReservations":"True"}</script>
-<link rel="icon" href="favicon.ico" sizes="48x48">
+<meta name="description" content="Cocina peruana en la Plaza de la Iglesia de Hoyo de Manzanares. Ceviche, lomo saltado, ají de gallina y arroz chaufa. Para comer aquí, para llevar o a domicilio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#faf5ec">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#d62b1f">
-<link rel="canonical" href="https://lacespaindev-ux.github.io/buenazo/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:wght@400;500;700;800&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: la alegría de una picantería limeña — rótulo gordo como su logo, rojo de la bandera, amarillo ají y una carta impresa con precios en columna */
 :root{
-  --paper:#fff8ee;
-  --paper-2:#fbead3;
-  --ink:#1a1412;
-  --ink-soft:#5e4f47;
-  --red:#d62b1f;        /* rojo Perú */
-  --red-deep:#a81d14;
-  --aji:#f3b21b;        /* ají amarillo */
-  --lime:#5b8c2a;       /* limón y culantro */
-  --line:rgba(26,20,18,.15);
-  --f-display:"Anton","Impact","Arial Narrow Bold",sans-serif;
-  --f-body:"Karla",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:light;
+  --crema:#faf5ec; --crema2:#f3ead9; --tinta:#1b1512; --rojo:#b42318; --rojo-osc:#8f1a10;
+  --dorado:#d99a26; --linea:rgba(27,21,18,.16); --suave:#6f6157;
 }
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Archivo',sans-serif;background:var(--crema);color:var(--tinta);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--aji);outline-offset:3px}
-.wrap{max-width:1140px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
-.tag{display:inline-block;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;color:var(--red)}
-h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;margin:0;letter-spacing:.01em}
-h2{font-size:clamp(2.2rem,5.4vw,3.4rem);line-height:1.02;margin-top:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+::selection{background:var(--rojo);color:#fff}
 
-/* cabecera */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(255,248,238,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:10px;position:relative}
-.brand{font-family:var(--f-display);font-size:1.7rem;line-height:1;text-decoration:none;color:var(--ink);white-space:nowrap}
-.brand span{color:var(--red)}
-.nav{display:flex;align-items:center;gap:22px}
-.nav a.l{text-decoration:none;font-weight:700;font-size:.95rem;color:var(--ink-soft)}
-.nav a.l:hover{color:var(--red)}
-.burger{display:none;width:44px;height:44px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none}
-.burger span{display:block;width:18px;height:2px;background:currentColor;position:relative;transition:background .2s}
-.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;transition:transform .2s}
-.burger span::before{top:-6px}.burger span::after{top:6px}
-.burger[aria-expanded="true"] span{background:transparent}
-.burger[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
-.burger[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
-.panel{position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 22px 30px -20px rgba(0,0,0,.4);padding:6px max(18px,env(safe-area-inset-right,0px)) 20px max(18px,env(safe-area-inset-left,0px))}
-.panel a{display:flex;justify-content:space-between;align-items:center;padding:14px 2px;text-decoration:none;font-weight:700;font-size:1.05rem;border-bottom:1px solid var(--line)}
-.panel a::after{content:"\2192";opacity:.45}
-.panel a.cta{justify-content:center;margin-top:16px;border:0;border-radius:999px;background:var(--red);color:#fff;padding:14px}
-.panel a.cta::after{content:none}
-@media (max-width:820px){.nav a.l{display:none}.burger{display:inline-flex}.nav{gap:8px}}
-@media (min-width:821px){.panel{display:none!important}}
+/* ---------- Animaciones de entrada ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:1rem;text-decoration:none;padding:13px 24px;border-radius:999px;border:2px solid var(--ink);color:var(--ink);background:transparent;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}
-.btn.red{background:var(--red);border-color:var(--red);color:#fff}
-.btn.red:hover{box-shadow:0 5px 0 var(--red-deep)}
-.btn.sm{padding:8px 16px;font-size:.9rem}
-.btn svg{width:19px;height:19px;flex:none}
+/* ---------- Cabecera ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(250,245,236,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--linea)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:'Fraunces',serif;font-weight:600;font-size:1.55rem;letter-spacing:-.02em;text-decoration:none}
+.logo em{font-style:italic;color:var(--rojo)}
+.nav-links{display:flex;gap:34px;list-style:none}
+.nav-links a{text-decoration:none;font-size:.86rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;position:relative;padding:4px 0}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--rojo);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:1.5px solid var(--tinta);cursor:pointer;background:transparent;color:var(--tinta);transition:background .3s,color .3s,border-color .3s;font-family:'Archivo',sans-serif}
+.btn:hover{background:var(--tinta);color:var(--crema)}
+.btn-rojo{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.btn-rojo:hover{background:var(--rojo-osc);border-color:var(--rojo-osc);color:#fff}
+.btn-nav{padding:10px 22px;font-size:.88rem}
+.burger{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.burger span{display:block;width:26px;height:2px;background:var(--tinta);margin:6px 0;transition:.3s}
 
-/* portada */
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;padding-block:44px 70px}
-.hero-txt{min-width:0}
-.hero h1{font-size:clamp(4.4rem,13vw,8.4rem);line-height:.86;margin-top:12px;color:var(--ink);transform:rotate(-2deg);transform-origin:left bottom}
-.hero h1 span{color:var(--red)}
-.hero .sub{font-family:var(--f-display);font-size:clamp(1.4rem,3.4vw,2rem);line-height:1.1;margin:22px 0 12px}
-.hero .sub mark{background:var(--aji);color:var(--ink);padding:0 .25em;border-radius:6px}
-.hero .lede{max-width:44ch;color:var(--ink-soft);margin:0 0 26px}
-.ctas{display:flex;flex-wrap:wrap;gap:12px}
-.rating{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:24px;color:var(--ink-soft);font-size:.95rem}
-.rating b{font-family:var(--f-display);font-size:1.6rem;color:var(--ink);line-height:1}
-.stars{color:var(--aji);letter-spacing:2px;-webkit-text-stroke:.4px var(--ink)}
-.hero-pics{position:relative;min-height:480px}
-.hero-pics img{position:absolute;object-fit:cover;border-radius:22px;border:6px solid #fff;box-shadow:0 20px 40px -20px rgba(0,0,0,.45)}
-.hero-pics .a{width:66%;aspect-ratio:3/4;right:0;top:0;transform:rotate(3deg)}
-.hero-pics .b{width:54%;aspect-ratio:4/3;left:0;bottom:0;transform:rotate(-4deg)}
-.sticker{position:absolute;left:8%;top:6%;width:120px;height:120px;border-radius:50%;background:var(--aji);display:grid;place-items:center;text-align:center;font-family:var(--f-display);font-size:1.05rem;line-height:1.05;transform:rotate(-10deg);box-shadow:0 10px 20px -10px rgba(0,0,0,.4);z-index:2}
-@media (max-width:880px){.hero .wrap{grid-template-columns:1fr;gap:34px;padding-block:28px 56px}.hero-pics{min-height:0;aspect-ratio:1/1;max-width:520px;width:100%}}
+/* ---------- Héroe ---------- */
+.hero{padding:150px 0 0}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:26px}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--rojo)}
+.estado{display:inline-flex;align-items:center;gap:9px;font-size:.9rem;font-weight:600}
+.estado .punto{width:9px;height:9px;border-radius:50%;background:#3d9b4f;box-shadow:0 0 0 0 rgba(61,155,79,.5);animation:pulso 2s infinite}
+.estado.cerrado .punto{background:var(--rojo);animation:none}
+@keyframes pulso{70%{box-shadow:0 0 0 9px rgba(61,155,79,0)}100%{box-shadow:0 0 0 0 rgba(61,155,79,0)}}
+.hero h1{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(3.4rem,9.5vw,8.2rem);line-height:.98;letter-spacing:-.025em}
+.hero h1 .linea{display:block;overflow:hidden}
+.hero h1 .linea>span{display:block;transform:translateY(110%);animation:sube 1.1s cubic-bezier(.22,1,.36,1) forwards}
+.hero h1 .linea:nth-child(2)>span{animation-delay:.14s}
+@keyframes sube{to{transform:none}}
+.hero h1 em{font-style:italic;font-weight:300;color:var(--rojo)}
+.hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin:38px 0 46px;flex-wrap:wrap}
+.hero-sub p{max-width:520px;font-size:1.12rem;color:var(--suave)}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-foto{position:relative;border-radius:26px;overflow:hidden}
+.hero-foto img{width:100%;height:min(72vh,640px);object-fit:cover;transform:scale(1.12);transition:transform 2.2s cubic-bezier(.22,1,.36,1)}
+.hero-foto.visible img{transform:scale(1)}
+.hero-foto figcaption{position:absolute;left:22px;bottom:22px;background:rgba(250,245,236,.92);backdrop-filter:blur(8px);padding:12px 20px;border-radius:999px;font-size:.9rem;font-weight:600}
+.hero-foto figcaption b{color:var(--rojo)}
+.marquee{margin-top:64px;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);overflow:hidden;padding:18px 0;white-space:nowrap}
+.marquee-track{display:inline-block;animation:desliza 30s linear infinite;font-family:'Fraunces',serif;font-size:1.5rem;font-weight:500}
+.marquee-track em{font-style:italic;color:var(--rojo);padding:0 18px}
+@keyframes desliza{to{transform:translateX(-50%)}}
 
-/* lo más pedido */
-.hits{background:var(--red);color:#fff}
-.hits .wrap{display:grid;grid-template-columns:repeat(3,1fr);padding-block:0}
-.hits article{padding:32px 26px;border-left:2px dashed rgba(255,255,255,.35)}
-.hits article:first-child{border-left:0;padding-left:0}
-.hits h3{font-size:1.6rem}
-.hits p{margin:6px 0 0;opacity:.9;font-size:.98rem}
-@media (max-width:820px){.hits .wrap{grid-template-columns:1fr}.hits article{border-left:0;border-top:2px dashed rgba(255,255,255,.35);padding:24px 0}.hits article:first-child{border-top:0}}
+/* ---------- Secciones ---------- */
+.seccion{padding:110px 0}
+.sec-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+.sec-cab h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(2.4rem,5.5vw,4.2rem);line-height:1.02;letter-spacing:-.02em}
+.sec-cab h2 em{font-style:italic;font-weight:300;color:var(--rojo)}
+.sec-cab p{max-width:400px;color:var(--suave);font-size:1.02rem}
+.num{font-family:'Fraunces',serif;font-style:italic;color:var(--dorado);font-size:1.1rem;display:block;margin-bottom:14px}
 
-/* carta */
-.carta .wrap{padding-block:84px}
-.carta-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:40px}
-.carta-head p{max-width:40ch;color:var(--ink-soft);margin:0}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:44px 60px;align-items:start}
-.sec{min-width:0}
-.sec h3{font-size:1.9rem;color:var(--red);display:flex;align-items:center;gap:14px;margin-bottom:6px}
-.sec h3::after{content:"";flex:1;height:3px;background:var(--aji);border-radius:3px}
-.dish{padding:10px 0;border-bottom:1px dashed var(--line)}
-.dish .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
-.dish b{font-size:1.06rem}
-.dish .p{font-family:var(--f-display);font-size:1.15rem;white-space:nowrap;font-variant-numeric:tabular-nums}
-.dish small{display:block;color:var(--ink-soft);font-size:.92rem;margin-top:2px}
-.note{grid-column:1/-1;margin:0;color:var(--ink-soft);font-size:.95rem;text-align:center}
-@media (max-width:820px){.menu{grid-template-columns:1fr;gap:38px}}
+/* ---------- Manifiesto ---------- */
+.manifiesto p.grande{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(1.7rem,3.6vw,2.9rem);line-height:1.3;letter-spacing:-.01em;max-width:980px}
+.manifiesto p.grande em{font-style:italic;color:var(--rojo)}
+.datos{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:70px;border-top:1px solid var(--linea)}
+.dato{padding:30px 26px 6px 0}
+.dato b{font-family:'Fraunces',serif;font-weight:500;font-size:2.6rem;display:block;line-height:1}
+.dato span{color:var(--suave);font-size:.92rem}
 
-/* fotos */
-.fotos{background:var(--paper-2);border-block:1px solid var(--line)}
-.fotos .wrap{padding-block:80px}
-.photos{display:grid;grid-template-columns:.8fr 1.3fr .8fr;gap:16px;margin-top:30px;align-items:center}
-.photos figure{margin:0;min-width:0}
-.photos img{width:100%;object-fit:cover;border-radius:18px}
-.photos figure:nth-child(1) img,.photos figure:nth-child(3) img{aspect-ratio:3/4}
-.photos figure:nth-child(2) img{aspect-ratio:4/3}
-.photos figcaption{margin-top:10px;font-weight:700;font-size:.95rem}
-.photos figcaption span{display:block;font-weight:400;color:var(--ink-soft);font-size:.9rem}
-@media (max-width:820px){.photos{grid-template-columns:1fr 1fr}.photos figure:nth-child(2){grid-column:1/-1;order:-1}}
+/* ---------- Carta ---------- */
+.carta-sec{background:var(--tinta);color:var(--crema);border-radius:36px;margin:0 14px}
+.carta-sec .sec-cab p{color:rgba(250,245,236,.65)}
+.carta-sec .sec-cab h2 em{color:var(--dorado)}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filtro{padding:11px 24px;border-radius:999px;border:1.5px solid rgba(250,245,236,.35);background:transparent;color:var(--crema);font-family:'Archivo',sans-serif;font-weight:600;font-size:.92rem;cursor:pointer;transition:.3s}
+.filtro:hover{border-color:var(--crema)}
+.filtro.activo{background:var(--crema);color:var(--tinta);border-color:var(--crema)}
+.carta-nota{color:rgba(250,245,236,.6);font-size:.95rem;margin-bottom:36px}
+.platos{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+.plato{display:flex;align-items:center;gap:18px;padding:24px 0;border-bottom:1px solid rgba(250,245,236,.14)}
+.plato.oculto{display:none}
+.plato .mini{width:76px;height:76px;border-radius:16px;object-fit:cover;flex:none}
+.plato .info{flex:1;min-width:0}
+.plato h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.3rem;letter-spacing:-.01em}
+.plato p{color:rgba(250,245,236,.6);font-size:.92rem;margin-top:2px}
+.plato .precio{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:500;white-space:nowrap}
+.add{flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(250,245,236,.4);background:transparent;color:var(--crema);font-size:1.3rem;cursor:pointer;transition:.25s;line-height:1}
+.add:hover{background:var(--rojo);border-color:var(--rojo);transform:scale(1.08)}
+.contador{flex:none;display:flex;align-items:center;gap:4px;border:1.5px solid var(--dorado);border-radius:999px;padding:3px}
+.contador button{width:34px;height:34px;border-radius:50%;border:none;background:transparent;color:var(--crema);font-size:1.15rem;cursor:pointer}
+.contador button:hover{background:rgba(250,245,236,.15)}
+.contador b{min-width:22px;text-align:center}
+.carta-pie{margin-top:40px;color:rgba(250,245,236,.65);font-size:.98rem}
+.carta-pie b{color:var(--dorado)}
 
-/* reseñas */
-.ops .wrap{padding-block:84px}
-.ops-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
-.op{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
-.op:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}
-.op q{font-size:1.05rem;line-height:1.45;font-weight:700;quotes:"“" "”"}
-.op .who{margin-top:auto;font-size:.88rem;color:var(--ink-soft)}
-.ops-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:26px;color:var(--ink-soft)}
-.ops-foot b{font-family:var(--f-display);font-size:1.5rem;color:var(--ink)}
-@media (max-width:980px){.ops-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.ops-grid{grid-template-columns:1fr}}
+/* ---------- Galería ---------- */
+.galeria{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+.galeria figure{position:relative;border-radius:24px;overflow:hidden}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.galeria figure:hover img{transform:scale(1.05)}
+.galeria figcaption{position:absolute;left:20px;bottom:20px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.galeria figcaption b{font-family:'Fraunces',serif;font-weight:500;font-size:1.35rem;display:block}
+.galeria figcaption span{font-size:.9rem;opacity:.92}
+.g-alta{grid-row:span 2;min-height:560px}
+.g-baja{min-height:269px}
 
-/* visita */
-.visita{background:var(--ink);color:var(--paper)}
-.visita .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-block:80px}
-.visita .tag{color:var(--aji)}
-.hours{list-style:none;margin:22px 0 0;padding:0}
-.hours li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(255,248,238,.16);font-variant-numeric:tabular-nums}
-.hours li.today{color:var(--aji);font-weight:700}
-.hours li.today span:first-child::after{content:" · hoy"}
-.hours li.off span:last-child{opacity:.6}
-dl{margin:22px 0 0;display:grid;gap:18px}
-dt{font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;color:var(--aji)}
-dd{margin:4px 0 0;font-size:1.1rem}
-.copy{margin-left:10px;font:700 .74rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;border:1.5px solid rgba(255,248,238,.5);background:none;color:#fff;padding:3px 10px;border-radius:6px;cursor:pointer}
-.visita .ctas{margin-top:28px}
-.visita .btn{border-color:var(--paper);color:var(--paper)}
-.visita .btn:hover{box-shadow:0 5px 0 var(--aji)}
-.visita .btn.red{border-color:var(--red)}
-@media (max-width:860px){.visita .wrap{grid-template-columns:1fr;gap:40px;padding-block:60px}}
+/* ---------- Juego ---------- */
+.juego{background:var(--crema2);border-radius:36px;margin:0 14px}
+.juego-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.juego h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(2.2rem,4.5vw,3.6rem);line-height:1.05;letter-spacing:-.02em}
+.juego h2 em{font-style:italic;font-weight:300;color:var(--rojo)}
+.juego .intro{color:var(--suave);margin-top:20px;font-size:1.05rem;max-width:440px}
+.tarjeta-juego{background:#fff;border-radius:26px;padding:38px;box-shadow:0 30px 60px -30px rgba(27,21,18,.35)}
+.juego-meta{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--suave);margin-bottom:16px}
+.barra{height:5px;background:var(--crema2);border-radius:99px;overflow:hidden;margin-bottom:28px}
+.barra i{display:block;height:100%;background:var(--rojo);border-radius:99px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.pista{font-family:'Fraunces',serif;font-size:1.45rem;font-weight:400;line-height:1.35;margin-bottom:28px}
+.opcion{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:16px 20px;margin-bottom:12px;border:1.5px solid var(--linea);border-radius:16px;background:#fff;font-family:'Archivo',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;transition:.25s}
+.opcion:hover{border-color:var(--tinta);transform:translateX(4px)}
+.opcion .letra{font-family:'Fraunces',serif;font-style:italic;color:var(--rojo);font-size:1.1rem}
+.opcion.acierto{background:#eef6e9;border-color:#3d9b4f}
+.opcion.fallo{background:#fbeae8;border-color:var(--rojo)}
+.dato-juego{display:none;background:var(--crema);border-radius:14px;padding:16px 20px;font-size:.96rem;margin-top:6px}
+.resultado{text-align:center;padding:14px 0}
+.resultado .trofeo{font-size:3rem}
+.resultado .nota{font-family:'Fraunces',serif;font-size:4rem;font-weight:500;line-height:1.1}
+.resultado p{color:var(--suave);margin-bottom:26px}
 
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;padding-block:22px;font-size:.9rem;color:var(--ink-soft)}
-footer a{text-decoration:none}footer a:hover{color:var(--red)}
+/* ---------- Opiniones ---------- */
+.opiniones-grid{display:grid;grid-template-columns:340px 1fr;gap:70px}
+.nota-google .cifra{font-family:'Fraunces',serif;font-size:6.5rem;font-weight:400;line-height:1}
+.estrellas{color:var(--dorado);letter-spacing:4px;font-size:1.2rem;margin:10px 0}
+.nota-google p{color:var(--suave)}
+.nota-google a{font-weight:600}
+.resena{padding:34px 0;border-bottom:1px solid var(--linea)}
+.resena:first-child{padding-top:6px}
+.resena blockquote{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.35;letter-spacing:-.01em}
+.resena figcaption{margin-top:14px;color:var(--suave);font-size:.92rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 
-.wa-float{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
-.wa-float svg{width:28px;height:28px}
-.wa-float.hide{opacity:0;pointer-events:none;transform:scale(.6)}
-.wa-float{transition:opacity .2s,transform .2s}
+/* ---------- Visítanos ---------- */
+.visita-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
+.horario{width:100%;border-collapse:collapse;margin-bottom:38px}
+.horario td{padding:15px 4px;border-bottom:1px solid var(--linea);font-size:1rem}
+.horario td:last-child{text-align:right;font-weight:600}
+.horario tr.hoy td{color:var(--rojo);font-weight:700}
+.contacto-datos{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:38px}
+.contacto-datos h4{font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--suave);margin-bottom:8px}
+.contacto-datos p{font-size:1.05rem;font-weight:500}
+.contacto-datos a{font-weight:700;text-decoration:none;border-bottom:2px solid var(--dorado)}
+.mapa{position:relative;border-radius:26px;overflow:hidden;min-height:520px}
+.mapa iframe{width:100%;height:520px;border:0;filter:sepia(.35) saturate(.85);transition:filter .5s}
+.mapa:hover iframe{filter:none}
+.mapa-tarjeta{position:absolute;left:20px;bottom:20px;background:var(--crema);border-radius:20px;padding:22px 24px;max-width:300px;box-shadow:0 24px 48px -20px rgba(27,21,18,.45)}
+.mapa-tarjeta b{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:500;display:block;margin-bottom:4px}
+.mapa-tarjeta p{color:var(--suave);font-size:.93rem;margin-bottom:16px}
 
-/* estado en directo */
-.live{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 14px 6px 10px;border-radius:999px;background:#fff;border:2px solid var(--ink);font-weight:700;font-size:.92rem}
-.live i{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(91,140,42,.6);animation:pulse 1.8s infinite}
-.live.off i{background:var(--red);animation:none}
-@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(91,140,42,0)}100%{box-shadow:0 0 0 0 rgba(91,140,42,0)}}
-.mesa-banner{background:var(--aji);color:var(--ink);text-align:center;font-weight:700;padding:9px 18px;font-size:.98rem}
-.mesa-banner b{font-family:var(--f-display);font-weight:400;font-size:1.15rem}
+/* ---------- Pie ---------- */
+footer{background:var(--tinta);color:var(--crema);border-radius:36px 36px 0 0;margin:0 14px;padding:90px 0 40px;overflow:hidden}
+footer .mega{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(3.6rem,11vw,10rem);line-height:.95;letter-spacing:-.03em;text-align:center}
+footer .mega em{font-style:italic;font-weight:300;color:var(--dorado)}
+.pie-links{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:70px;padding-top:30px;border-top:1px solid rgba(250,245,236,.16);font-size:.9rem;color:rgba(250,245,236,.65)}
+.pie-links a{color:var(--crema);text-decoration:none;font-weight:600}
 
-/* carta: pestañas y añadir */
-.chips{position:sticky;top:calc(env(safe-area-inset-top,0px) + 65px);z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px 0 12px;margin:-6px 0 26px;background:var(--paper);scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chips a{flex:none;text-decoration:none;font-weight:700;font-size:.92rem;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:#fff;white-space:nowrap}
-.chips a.on{background:var(--ink);color:var(--paper)}
-.dish .row{align-items:center}
-.dish .rt{display:flex;align-items:center;gap:10px}
-.add{width:34px;height:34px;flex:none;border-radius:50%;border:2px solid var(--red);background:#fff;color:var(--red);font:700 1.3rem/1 var(--f-body);cursor:pointer;display:grid;place-items:center;transition:background .15s,color .15s,transform .15s}
-.add:active{transform:scale(.88)}
-.add.in{background:var(--red);color:#fff;font-size:.95rem}
-.sec{scroll-margin-top:150px}
-.order-hint{display:flex;gap:12px;align-items:center;background:#fff;border:2px dashed var(--red);border-radius:16px;padding:12px 16px;margin:0 0 30px;font-weight:700;font-size:.95rem}
-.order-hint span{font-size:1.5rem}
+/* ---------- Barra de pedido y diálogos ---------- */
+.barra-pedido{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);z-index:70;background:var(--tinta);color:var(--crema);border-radius:999px;padding:12px 12px 12px 28px;display:flex;align-items:center;gap:22px;box-shadow:0 30px 60px -20px rgba(27,21,18,.55);transition:transform .5s cubic-bezier(.22,1,.36,1);max-width:calc(100vw - 32px)}
+.barra-pedido.visible{transform:translate(-50%,0)}
+.barra-pedido .resumen{font-weight:600;white-space:nowrap}
+.barra-pedido .resumen b{color:var(--dorado)}
+.barra-pedido button{background:var(--rojo);color:#fff;border:none;border-radius:999px;padding:13px 26px;font-family:'Archivo',sans-serif;font-weight:700;font-size:.95rem;cursor:pointer;white-space:nowrap}
+.barra-pedido button:hover{background:var(--rojo-osc)}
+dialog{border:none;border-radius:28px;padding:0;max-width:520px;width:calc(100vw - 36px);background:var(--crema);color:var(--tinta);box-shadow:0 40px 90px -30px rgba(27,21,18,.6)}
+dialog::backdrop{background:rgba(27,21,18,.55);backdrop-filter:blur(4px)}
+.dialogo{padding:38px}
+.dialogo h3{font-family:'Fraunces',serif;font-weight:500;font-size:2rem;letter-spacing:-.02em;margin-bottom:6px}
+.dialogo .sub{color:var(--suave);margin-bottom:26px;font-size:.96rem}
+.cerrar{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--linea);background:#fff;font-size:1.1rem;cursor:pointer}
+.linea-pedido{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--linea)}
+.linea-pedido .nombre{flex:1;font-weight:600}
+.linea-pedido .contador{border-color:var(--linea)}
+.linea-pedido .contador button{color:var(--tinta)}
+.total{display:flex;justify-content:space-between;font-family:'Fraunces',serif;font-size:1.4rem;font-weight:500;padding:20px 0}
+.modos{display:flex;gap:8px;margin:8px 0 22px}
+.modo{flex:1;padding:12px 6px;border-radius:999px;border:1.5px solid var(--linea);background:#fff;font-family:'Archivo',sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;transition:.25s}
+.modo.activo{background:var(--tinta);color:var(--crema);border-color:var(--tinta)}
+.campo{margin-bottom:16px}
+.campo label{display:block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin-bottom:7px}
+.campo input,.campo select,.campo textarea{width:100%;padding:14px 16px;border:1.5px solid var(--linea);border-radius:14px;background:#fff;font-family:'Archivo',sans-serif;font-size:1rem;color:var(--tinta)}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--rojo)}
+.aviso{font-size:.88rem;color:var(--suave);margin:4px 0 22px}
+.btn-ancho{width:100%;justify-content:center;padding:17px}
+.flotante{position:fixed;right:22px;bottom:22px;z-index:65;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 36px -12px rgba(27,21,18,.5);transition:transform .3s}
+.flotante:hover{transform:scale(1.08)}
+.flotante svg{width:30px;height:30px;fill:#fff}
 
-/* barra de pedido */
-.obar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:#fff;border-radius:18px;padding:12px 12px 12px 18px;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);transform:translateY(140%);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
-.obar.show{transform:none}
-.obar small{display:block;opacity:.7;font-size:.8rem}
-.obar b{font-family:var(--f-display);font-weight:400;font-size:1.3rem}
-.obar button{border:0;border-radius:12px;background:var(--red);color:#fff;font:700 1rem var(--f-body);padding:12px 18px;cursor:pointer}
-.sheet-bg{position:fixed;inset:0;z-index:50;background:rgba(26,20,18,.5);opacity:0;pointer-events:none;transition:opacity .25s}
-.sheet-bg.show{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-width:600px;margin:0 auto;background:var(--paper);border-radius:24px 24px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto;transform:translateY(105%);transition:transform .3s ease}
-.sheet.show{transform:none}
-.sheet .grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:4px auto 14px}
-.sheet h3{font-size:1.8rem;display:flex;justify-content:space-between;align-items:center}
-.sheet .x{border:0;background:none;font-size:1.6rem;cursor:pointer;color:var(--ink-soft)}
-.ol{list-style:none;margin:14px 0;padding:0}
-.ol li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
-.ol li .n{flex:1;font-weight:700;line-height:1.25}
-.ol li .n small{display:block;font-weight:400;color:var(--ink-soft)}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:#fff;font:700 1rem var(--f-body);cursor:pointer}
-.qty span{min-width:18px;text-align:center;font-weight:700}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:4px;margin:8px 0 12px}
-.seg button{border:0;border-radius:10px;padding:10px;font:700 .95rem var(--f-body);background:none;cursor:pointer;color:var(--ink)}
-.seg button.on{background:var(--ink);color:var(--paper)}
-.fld{display:block;margin:10px 0}
-.fld span{display:block;font-weight:700;font-size:.85rem;margin-bottom:4px}
-.fld input,.fld select{width:100%;font:500 1rem var(--f-body);padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink)}
-.tot{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 12px;font-weight:700}
-.tot b{font-family:var(--f-display);font-weight:400;font-size:1.8rem}
-.send{width:100%;justify-content:center}
-.sheet .fine{font-size:.82rem;color:var(--ink-soft);text-align:center;margin:10px 0 0}
-
-/* juego */
-.juego{background:var(--red);color:#fff;overflow:hidden}
-.juego .wrap{padding-block:76px;display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
-.juego .tag{color:var(--aji)}
-.juego p.l{opacity:.92;max-width:40ch}
-.card{background:var(--paper);color:var(--ink);border-radius:24px;border:3px solid var(--ink);box-shadow:0 10px 0 var(--ink);padding:24px;min-height:330px;display:flex;flex-direction:column}
-.card .meta{display:flex;justify-content:space-between;font-weight:700;font-size:.85rem;color:var(--ink-soft)}
-.card .dots{display:flex;gap:5px}
-.card .dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
-.card .dots i.ok{background:var(--lime)}.card .dots i.ko{background:var(--red)}
-.card .clue{font-family:var(--f-display);font-size:1.45rem;line-height:1.15;margin:16px 0 18px}
-.opts{display:grid;gap:9px;margin-top:auto}
-.opts button{text-align:left;font:700 1rem var(--f-body);padding:13px 16px;border-radius:14px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;transition:transform .12s}
-.opts button:hover{transform:translateX(3px)}
-.opts button.ok{background:var(--lime);color:#fff;border-color:var(--lime)}
-.opts button.ko{background:var(--red);color:#fff;border-color:var(--red)}
-.opts button:disabled{cursor:default;transform:none}
-.card .end{text-align:center;margin:auto 0}
-.card .fact{margin:12px 0 0;font-weight:700;font-size:.95rem;color:var(--ink-soft);animation:fin .3s}
-@keyframes fin{from{opacity:0;transform:translateY(6px)}}
-.card .end .big{font-family:var(--f-display);font-size:4rem;line-height:1;color:var(--red)}
-.card .end p{margin:8px 0 18px}
-@media (max-width:860px){.juego .wrap{grid-template-columns:1fr;gap:28px;padding-block:60px}}
-
-/* cómo llegar */
-.mapa{display:block;margin-top:24px;background:#2a221e;border-radius:18px;overflow:hidden;border:2px solid rgba(255,248,238,.25);position:relative;text-decoration:none}
-.mapa svg{display:block;width:100%;height:auto}
-.mapa span{position:absolute;left:12px;bottom:12px;background:var(--paper);color:var(--ink);font-weight:700;font-size:.9rem;padding:7px 12px;border-radius:999px}
-footer .legal{display:flex;gap:16px;flex-wrap:wrap}
-
-/* ===== v2: identidad propia ===== */
-h1,h2,h3{text-transform:uppercase;letter-spacing:.01em}
-h2{font-size:clamp(2.6rem,9vw,4.2rem);line-height:.95}
-.brand img{height:40px;width:auto;display:block;filter:drop-shadow(0 1px 0 rgba(0,0,0,.15))}
-.top{background:var(--red);border-bottom:0}
-.top .nav a.l{color:#fff;opacity:.9}.top .nav a.l:hover{color:var(--aji)}
-.top .btn.sm.red{background:var(--ink);border-color:var(--ink)}
-.top .burger{border-color:#fff;color:#fff}
-.panel{background:var(--red);border:0}.panel a{color:#fff;border-color:rgba(255,255,255,.25)}.panel a.cta{background:var(--ink)}
-.hero{background:var(--red);color:#fff;position:relative}
-.hero::after{display:none;content:"";position:absolute;left:0;right:0;bottom:-1px;height:18px;background:
-  linear-gradient(135deg,var(--red) 25%,transparent 25%) -9px 0/18px 18px,
-  linear-gradient(225deg,var(--red) 25%,transparent 25%) -9px 0/18px 18px;z-index:2}
-.hero .wrap{padding-block:30px 64px;gap:40px}
-.hero h1{transform:none;margin:0;font-size:0;line-height:0}
-.hero h1 img{width:min(100%,560px);height:auto;filter:drop-shadow(0 10px 0 rgba(0,0,0,.18));transform:rotate(-3deg);transform-origin:left center}
-.hero .sub{font-family:var(--f-body);font-weight:800;font-size:clamp(1.15rem,3.6vw,1.45rem);line-height:1.3;margin:22px 0 8px;max-width:30ch}
-.hero .lede{color:#fff;opacity:.88;margin-bottom:20px}
-.meta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
-.live{margin:0;border-color:var(--ink);color:var(--ink)}
-.rating{margin:0;display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:700;font-size:.92rem}
-.rating b{font-family:var(--f-display);font-weight:400;font-size:1.15rem;color:#fff}
-.rating .stars{-webkit-text-stroke:0;letter-spacing:1px}
-.ctas.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px}
-.ctas.duo .btn{width:100%;min-height:54px;padding:12px 10px;border-radius:14px;white-space:nowrap;font-size:1rem}
-.btn.wa{background:#25d366;border-color:#25d366;color:#08331a}
-.btn.wa:hover{box-shadow:0 5px 0 #149c48}
-.btn.light{background:#fff;border-color:#fff;color:var(--ink)}
-.btn.light:hover{box-shadow:0 5px 0 var(--ink)}
-.hero-pics img{border-color:#fff;border-width:7px}
-.hero-pics .a{transform:rotate(4deg)}
-.ticker{background:var(--ink);color:var(--aji);overflow:hidden;white-space:nowrap;padding:14px 0 12px;margin-top:-1px;position:relative}
-.ticker-edge{height:16px;background:linear-gradient(135deg,var(--ink) 33%,transparent 33%) 0 0/16px 16px,linear-gradient(225deg,var(--ink) 33%,transparent 33%) 0 0/16px 16px;margin-top:-1px}
-.brand{transition:opacity .25s}.at-top .brand{opacity:0;pointer-events:none}
-.carta .wrap{padding-block:52px 80px}
-.order-hint{border:0;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:.95rem}
-.order-hint b{color:var(--aji)!important}
-.tk{display:inline-block;animation:tk 32s linear infinite}
-.tk span{font-family:var(--f-display);text-transform:uppercase;font-size:1.5rem;letter-spacing:.03em;margin:0 18px}
-.tk span::after{content:"✸";color:var(--red);margin-left:36px}
-@keyframes tk{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.tk{animation:none}}
-.hits{display:none}
-.carta-head{margin-bottom:22px}
-.sec h3{font-size:2rem}
-.dish b{font-weight:800}
-.dish .p{font-family:var(--f-body);font-weight:800;font-size:1.05rem}
-.chips{top:calc(env(safe-area-inset-top,0px) + 60px)}
-.juego h2{color:#fff}
-.visita h2{color:var(--aji)}
-.visita .btn.wa{color:#08331a}
-.ops-foot .btn{border-radius:14px}
-@media (max-width:880px){
-  .hero .wrap{padding-block:22px 58px}
-  .hero-pics{max-width:none;aspect-ratio:auto;min-height:0;display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:end}
-  .hero-pics img{position:static;width:100%!important;border-width:5px}
-  .hero-pics .a{aspect-ratio:3/4;transform:rotate(2deg)}
-  .hero-pics .b{aspect-ratio:3/4;transform:rotate(-3deg)}
+/* ---------- Móvil ---------- */
+@media (max-width:900px){
+  .nav-links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--crema);border-bottom:1px solid var(--linea);padding:12px 28px 20px}
+  .nav-links.abierto{display:flex}
+  .nav-links li{padding:13px 0;border-bottom:1px dashed var(--linea)}
+  .nav-links li:last-child{border-bottom:none}
+  .burger{display:block}
+  .btn-nav{display:none}
+  .hero{padding-top:112px}
+  .hero-top{flex-direction:column;align-items:flex-start;gap:14px}
+  .hero-sub{margin:28px 0 34px}
+  .hero-ctas .btn{flex:1;justify-content:center;white-space:nowrap;padding:14px 12px}
+  .hero-foto img{height:52vh}
+  .seccion{padding:70px 0}
+  .datos{grid-template-columns:1fr 1fr}
+  .platos{grid-template-columns:1fr}
+  .galeria{grid-template-columns:1fr}
+  .g-alta{min-height:340px}
+  .g-baja{min-height:240px}
+  .juego-grid,.opiniones-grid,.visita-grid{grid-template-columns:1fr;gap:44px}
+  .mapa iframe{height:380px}
+  .mapa{min-height:380px}
+  .mapa-tarjeta{left:14px;right:14px;bottom:14px;max-width:none}
+  .filtros{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+  .filtros::-webkit-scrollbar{display:none}
+  .filtro{flex:none}
+  .plato .mini{width:62px;height:62px}
+  .dialogo{padding:30px 24px}
+  .contacto-datos{grid-template-columns:1fr}
 }
-@media (max-width:380px){.ctas.duo .btn{font-size:.92rem}.ctas.duo .btn svg{display:none}}
-.card .clue{font-family:var(--f-body);font-weight:800;font-size:1.3rem;line-height:1.3}
-.card .end .big{font-family:var(--f-display)}
-
-/* ---- v3: cabecera fija con logo, titular, fichas emparejadas ---- */
-.at-top .brand{opacity:1;pointer-events:auto}
-.brand img{height:44px}
-.hero .kicker{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:var(--aji);margin:0 0 12px}
-.hero h1{font-size:clamp(2.6rem,10.5vw,5.4rem);line-height:.92;color:#fff;margin:0 0 18px;transform:none;max-width:15ch;letter-spacing:.005em}
-.hero h1 span{color:var(--aji)}
-.meta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px;margin-bottom:10px}
-.meta-row .live,.meta-row .rating{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;height:100%;margin:0;width:100%;min-height:54px;border-radius:14px;padding:8px 12px;gap:10px;justify-content:flex-start;border:0;box-sizing:border-box}
-.meta-row .live{background:#fff;color:var(--ink)}
-.meta-row .rating{background:var(--ink);color:#fff}
-.meta-row span{display:flex;flex-direction:column;line-height:1.15;min-width:0}
-.meta-row b{font-weight:800;font-size:.95rem;white-space:nowrap}
-.meta-row .rating>b{font-family:var(--f-display);font-weight:400;font-size:1.7rem;line-height:1}
-.meta-row small{font-size:.76rem;font-weight:600;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta-row .stars{color:var(--aji);font-size:.9rem;letter-spacing:1px}
-.meta-row .live i{flex:none}
-@media (max-width:380px){.meta-row b{font-size:.88rem}.meta-row small{font-size:.7rem}.meta-row .live,.meta-row .rating{padding:8px 9px;gap:8px}.meta-row .stars{font-size:.8rem}}
-
-/* ---- v3: juego con animaciones ligeras ---- */
-.card{position:relative;overflow:hidden;padding:22px 20px 20px;min-height:400px;border-radius:22px}
-.qtop{display:flex;justify-content:space-between;align-items:center;position:relative}
-.qn{font-family:var(--f-display);text-transform:uppercase;font-size:1.05rem;letter-spacing:.04em}
-.qn b{font-weight:400;color:var(--red);font-size:1.5rem}
-.qs{background:var(--ink);color:var(--aji);font-weight:800;border-radius:999px;padding:5px 12px;font-size:.9rem}
-.plus{position:absolute;right:62px;top:0;font-family:var(--f-display);font-size:1.6rem;color:var(--lime);animation:plus .9s ease-out forwards;pointer-events:none}
-@keyframes plus{0%{opacity:0;transform:translateY(10px) scale(.6)}25%{opacity:1;transform:translateY(-6px) scale(1.15)}100%{opacity:0;transform:translateY(-34px)}}
-.qbar{height:8px;border-radius:99px;background:var(--line);margin:12px 0 4px;overflow:hidden}
-.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--aji),var(--red));border-radius:99px;transition:width .5s cubic-bezier(.3,1.4,.5,1)}
-.qbody{display:flex;flex-direction:column;flex:1;animation:qin .35s ease-out}
-.qbody.out{animation:qout .26s ease-in forwards}
-@keyframes qin{from{opacity:0;transform:translateX(28px)}}
-@keyframes qout{to{opacity:0;transform:translateX(-28px)}}
-.card .clue{font-size:1.5rem;margin:14px 0 16px;text-transform:none}
-.opts button{display:flex;align-items:center;gap:12px;padding:10px 12px;box-shadow:0 4px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .2s}
-.opts button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
-.opts button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-.opts .lt{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--aji);color:var(--ink);font-family:var(--f-display);font-size:1rem}
-.opts .tx{flex:1}
-.opts .mk{font-size:1.2rem;font-weight:900}
-.opts button.ok{background:var(--lime);border-color:var(--ink);color:#fff;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
-.opts button.ok .lt{background:#fff}
-.opts button.ko{background:var(--red);border-color:var(--ink);color:#fff;animation:nope .4s}
-.opts button.ko .lt{background:#fff}
-.opts button:disabled:not(.ok):not(.ko){opacity:.45}
-@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
-@keyframes nope{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
-.card.shake{animation:cshake .45s}
-@keyframes cshake{25%{transform:rotate(-.8deg)}75%{transform:rotate(.6deg)}}
-.card .fact{position:relative;overflow:hidden;margin:14px 0 0;padding:10px 14px 12px;border-radius:14px;font-weight:600;font-size:.92rem;color:var(--ink);display:flex;flex-direction:column;gap:2px;animation:fin .3s}
-.card .fact.g{background:#e7f2da}.card .fact.b{background:#fbe1dc}
-.card .fact b{font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:1.1rem}
-.card .fact.g b{color:var(--lime)}.card .fact.b b{color:var(--red)}
-.card .fact .tm{position:absolute;left:0;bottom:0;height:4px;width:100%;background:currentColor;opacity:.25;transform-origin:left;animation:tm 2.6s linear forwards}
-@keyframes tm{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.cf{position:absolute;width:9px;height:13px;border-radius:2px;pointer-events:none;z-index:5;animation:cf 1s cubic-bezier(.2,.7,.4,1) forwards}
-@keyframes cf{0%{transform:translate(-50%,-50%) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y) + 70px)) rotate(var(--r));opacity:0}}
-.card .end{display:flex;flex-direction:column;align-items:center;margin:auto 0;padding-top:8px;animation:qin .35s ease-out}
-.end .emo{font-size:3rem;line-height:1;animation:bounce .7s cubic-bezier(.3,1.6,.5,1)}
-.end .emo.sad{animation:wob 1s ease-in-out}
-@keyframes bounce{0%{transform:scale(0) rotate(-20deg)}100%{transform:scale(1) rotate(0)}}
-@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
-.card .end .big{font-size:4.2rem;margin-top:6px}
-.stars5{display:flex;gap:6px;font-size:1.8rem;margin:2px 0 4px}
-.stars5 i{font-style:normal;color:var(--line);animation:star .4s cubic-bezier(.3,1.7,.5,1) both}
-.stars5 i.on{color:var(--aji);-webkit-text-stroke:1.5px var(--ink)}
-@keyframes star{from{transform:scale(0) rotate(-90deg)}}
-.card .end p{text-align:center;font-weight:700}
-.card .end .ctas.duo{width:100%}
-@media (prefers-reduced-motion:reduce){.card *,.card{animation:none!important;transition:none!important}}
-
-/* ---- v4: sin solapes, pedido a domicilio, reserva con fecha ---- */
-:root{--hh:64px}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--hh) + 12px)}
-.chips{top:calc(env(safe-area-inset-top,0px) + var(--hh));margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px;box-shadow:0 14px 14px -16px rgba(26,20,18,.5)}
-.sec{scroll-margin-top:78px}
-body.has-order footer .wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
-.seg{grid-template-columns:repeat(3,1fr)}
-.seg button{padding:10px 4px;font-size:.88rem;line-height:1.2}
-.fld textarea{width:100%;min-height:74px;resize:vertical;font:500 1rem var(--f-body);padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink)}
-.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--ink);outline:none}
-.fld.err input{border-color:var(--red)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.warn{margin:2px 0 6px;color:var(--red);font-weight:700;font-size:.9rem}
-.send.off{opacity:.45;pointer-events:none}
-.tel{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--aji)}
-@media (max-width:880px){.hero-pics .b{aspect-ratio:4/3}}
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.2 1.5Z"/></symbol>
-</svg>
-
-<div class="mesa-banner" id="mesaBanner" hidden>Estás en la <b id="mesaN">mesa</b> · pide desde aquí y te lo llevamos</div>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="Buenazo! inicio"><img src="img/logo-sm.png" alt="Buenazo!" width="137" height="40"></a>
-    <nav class="nav" aria-label="Secciones">
-      <a class="l" href="#carta">Carta</a>
-      <a class="l" href="#juego">Juego</a>
-      <a class="l" href="#fotos">Fotos</a>
-      <a class="l" href="#opiniones">Opiniones</a>
-      <a class="l" href="#visita">Horario</a>
-      <a class="btn sm red" data-res href="https://wa.me/34640901674?text=Hola%2C%20quer%C3%ADa%20reservar%20en%20Buenazo!" target="_blank" rel="noopener">Reservar</a>
-      <button class="burger" type="button" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="panel"><span></span></button>
-    </nav>
-    <div class="panel" id="panel" role="navigation" aria-label="Menú de la web" hidden>
-      <a href="#inicio">Inicio</a>
-      <a href="#carta">La carta</a>
-      <a href="#juego">Juego mientras esperas</a>
-      <a href="#fotos">Fotos</a>
-      <a href="#opiniones">Opiniones</a>
-      <a href="#visita">Horario y cómo llegar</a>
-      <a class="cta" data-res href="https://wa.me/34640901674?text=Hola%2C%20quer%C3%ADa%20reservar%20en%20Buenazo!" target="_blank" rel="noopener">Reservar por WhatsApp</a>
-    </div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">¡Buenazo<em>!</em></a>
+    <ul class="nav-links" id="menu">
+      <li><a href="#carta">Carta</a></li>
+      <li><a href="#local">El local</a></li>
+      <li><a href="#juego">Juego</a></li>
+      <li><a href="#opiniones">Opiniones</a></li>
+      <li><a href="#visitanos">Visítanos</a></li>
+    </ul>
+    <button class="btn btn-rojo btn-nav" data-abrir-reserva>Reservar mesa</button>
+    <button class="burger" id="burger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
   </div>
 </header>
 
-<main id="inicio">
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-txt">
-        <p class="kicker">Plaza de la Iglesia, 7 · Hoyo</p>
-        <h1>Cocina <span>peruana</span> en el centro de Hoyo</h1>
-        <p class="lede">Ceviche, lomo saltado, ají de gallina y arroz chaufa como en Lima. Café y bocadillos desde primera hora. Para comer aquí, para llevar o a domicilio.</p>
-        <div class="meta-row">
-          <div class="live" id="live"><i></i><span><b>Horario</b><small>cerramos los martes</small></span></div>
-          <a class="rating" href="#opiniones"><b>4,6</b><span><span class="stars">★★★★★</span><small>58 reseñas en Google</small></span></a>
-        </div>
-        <div class="ctas duo">
-          <a class="btn wa" data-res href="https://wa.me/34640901674?text=Hola%2C%20quer%C3%ADa%20reservar%20en%20Buenazo!" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Reservar</a>
-          <a class="btn light" href="#carta">Hacer un pedido</a>
-        </div>
-      </div>
-      <div class="hero-pics">
-        <img class="a" src="img/local-v2.jpg" alt="Barra y comedor de Buenazo! en la Plaza de la Iglesia">
-        <img class="b" src="img/desayuno-v2.jpg" alt="Café y bocadillo de carne en una mesa de Buenazo!">
+<main>
+<!-- HÉROE -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <p class="eyebrow">Plaza de la Iglesia, 7 · Hoyo de Manzanares</p>
+      <p class="estado" id="estado"><span class="punto"></span><span id="estado-texto">Comprobando horario…</span></p>
+    </div>
+    <h1>
+      <span class="linea"><span>Perú,</span></span>
+      <span class="linea"><span>en el centro <em>de Hoyo.</em></span></span>
+    </h1>
+    <div class="hero-sub">
+      <p>Ceviche, lomo saltado, ají de gallina y arroz chaufa como en Lima. Café y bocadillos desde primera hora. Para comer aquí, para llevar o a domicilio.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-rojo" href="#carta">Ver la carta</a>
+        <button class="btn" data-abrir-reserva>Reservar mesa</button>
       </div>
     </div>
-  </section>
+    <figure class="hero-foto reveal">
+      <img src="img/ceviche.jpg" alt="Ceviche peruano con cebolla morada, ají y batata">
+      <figcaption><b>4,6 ★</b> · 58 reseñas en Google</figcaption>
+    </figure>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee"></div>
+  </div>
+</section>
 
-  <div class="ticker" aria-hidden="true"><div class="tk">
-    <span>Ceviche</span><span>Lomo saltado</span><span>Ají de gallina</span><span>Arroz chaufa</span><span>Anticuchos</span><span>Causa limeña</span><span>Pan con lomo</span><span>Menú del día</span>
-    <span>Ceviche</span><span>Lomo saltado</span><span>Ají de gallina</span><span>Arroz chaufa</span><span>Anticuchos</span><span>Causa limeña</span><span>Pan con lomo</span><span>Menú del día</span>
-  </div></div>
-  <div class="ticker-edge" aria-hidden="true"></div>
-
-  <section class="carta" id="carta">
-    <div class="wrap">
-      <div class="carta-head">
-        <div><h2>La carta</h2></div>
-        <p>Platos para compartir o para darse un gusto. Si no sabes por dónde empezar, pregúntanos.</p>
-      </div>
-      <nav class="chips" id="chips" aria-label="Secciones de la carta">
-        <a href="#s-entrantes" class="on">Entrantes</a><a href="#s-marinos">Marinos</a><a href="#s-criollos">Criollos</a><a href="#s-duos">Dúos</a>
-      </nav>
-      <div class="order-hint"><span>🥡</span><div>Pulsa <b>+</b> en lo que te apetezca y pide por WhatsApp: para llevar, a domicilio o desde tu mesa.</div></div>
-      <div class="menu">
-        <div class="sec" id="s-entrantes">
-          <h3>Entrantes</h3>
-          <div class="dish"><div class="row"><b>Papa a la huancaína</b><span class="p">10,50 €</span></div><small>Papas con crema de ají amarillo, queso, leche, huevo y aceituna.</small></div>
-          <div class="dish"><div class="row"><b>Causa limeña</b><span class="p">10,50 €</span></div><small>Capas de papa rellena con ají y limón. Bien fresquita.</small></div>
-          <div class="dish"><div class="row"><b>Anticuchos</b><span class="p">12,50 €</span></div><small>Brochetitas de corazón de res bien sazonadas, con salsas clásicas.</small></div>
-          <div class="dish"><div class="row"><b>Papa rellena</b><span class="p">10,50 €</span></div><small>Papa frita por fuera, rellena de carne y huevo.</small></div>
-          <div class="dish"><div class="row"><b>Tamales</b><span class="p">8,50 €</span></div><small>De pollo, envueltos en hoja y al vapor.</small></div>
-        </div>
-        <div class="sec" id="s-marinos">
-          <h3>Platos marinos</h3>
-          <div class="dish"><div class="row"><b>Ceviche mixto</b><span class="p">21,00 €</span></div><small>Pescado y mariscos con su limón, ají y cebolla.</small></div>
-          <div class="dish"><div class="row"><b>Ceviche de pescado</b><span class="p">18,50 €</span></div><small>El clásico: pescado en limón con cebolla, ají y batata.</small></div>
-          <div class="dish"><div class="row"><b>Arroz con mariscos</b><span class="p">19,50 €</span></div><small>Arrocito sabroso con mariscos, ají y todo el sabor del mar.</small></div>
-          <div class="dish"><div class="row"><b>Pescado frito con arroz y yuca</b><span class="p">18,50 €</span></div><small>Filete crocante con arroz y yuca. Pa' repetir.</small></div>
-        </div>
-        <div class="sec" id="s-criollos">
-          <h3>Criollos</h3>
-          <div class="dish"><div class="row"><b>Lomo saltado</b><span class="p">19,50 €</span></div><small>Carne salteada con cebolla, tomate, papas fritas y arroz.</small></div>
-          <div class="dish"><div class="row"><b>Ají de gallina</b><span class="p">19,50 €</span></div><small>Pollito en crema amarilla con arroz.</small></div>
-          <div class="dish"><div class="row"><b>Tallarín saltado</b><span class="p">18,50 €</span></div><small>Fideos salteados con carne o pollo, verduras y toque oriental.</small></div>
-          <div class="dish"><div class="row"><b>Mostrito</b><span class="p">16,90 €</span></div><small>Chaufa con pollo frito y papitas. Bien power.</small></div>
-          <div class="dish"><div class="row"><b>Arroz chaufa</b><span class="p">14,50 €</span></div><small>El arroz frito peruano, con huevo, carne y sazón oriental.</small></div>
-          <div class="dish"><div class="row"><b>Ronda de alitas</b><span class="p">10,50 €</span></div><small>Alitas crocantes en distintas salsas.</small></div>
-        </div>
-        <div class="sec" id="s-duos">
-          <h3>Dúos</h3>
-          <div class="dish"><div class="row"><b>Dúo marino</b><span class="p">18,90 €</span></div><small>Ceviche y arroz con mariscos. Para los que quieren todo.</small></div>
-          <div class="dish"><div class="row"><b>Dúo chalaco</b><span class="p">18,90 €</span></div><small>Ceviche con pescado frito. Pa' sentirte en la costa.</small></div>
-          <div class="dish"><div class="row"><b>Dúo limeño</b><span class="p">18,90 €</span></div><small>Ají de gallina con chaufa. Lo mejor de Lima.</small></div>
-        </div>
-        <p class="note">También para llevar y a domicilio. Pregunta por el menú del día y los bocadillos.</p>
-      </div>
+<!-- MANIFIESTO -->
+<section class="seccion manifiesto">
+  <div class="wrap">
+    <span class="num reveal">( 01 — La casa )</span>
+    <p class="grande reveal">Cocina peruana de verdad, sin atajos: el ceviche con su limón y su ají, el lomo saltado al wok y el chaufa como lo hace <em>la familia en Lima.</em> En plena Plaza de la Iglesia, desde el desayuno hasta la última copa.</p>
+    <div class="datos">
+      <div class="dato reveal"><b>4,6</b><span>estrellas en Google, 58 reseñas</span></div>
+      <div class="dato reveal d1"><b>18</b><span>platos en carta, de entrantes a dúos</span></div>
+      <div class="dato reveal d2"><b>8:30</b><span>desayunos de miércoles a domingo</span></div>
+      <div class="dato reveal d3"><b>3</b><span>formas de pedir: aquí, llevar o domicilio</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="juego" id="juego">
-    <div class="wrap">
+<!-- CARTA -->
+<section class="seccion carta-sec" id="carta">
+  <div class="wrap">
+    <div class="sec-cab">
       <div>
-        <h2>¿Cuánto sabes de cocina peruana?</h2>
-        <p class="l">Cinco platos, cinco pistas. Juega mientras sale lo tuyo de la cocina y reta a los de tu mesa a superarte.</p>
+        <span class="num reveal">( 02 — La carta )</span>
+        <h2 class="reveal">Para compartir,<br>o para <em>darse un gusto.</em></h2>
       </div>
-      <div class="card" id="quiz" aria-live="polite"></div>
+      <p class="reveal d1">Pulsa + en lo que te apetezca y pide por WhatsApp: para llevar, a domicilio o desde tu mesa. Si no sabes por dónde empezar, pregúntanos.</p>
     </div>
-  </section>
+    <div class="filtros" id="filtros"></div>
+    <p class="carta-nota">Precios con IVA incluido. Pregunta por el menú del día y los bocadillos.</p>
+    <div class="platos" id="platos"></div>
+    <p class="carta-pie">También para llevar y a domicilio. <b>El dúo es la casa por la ventana:</b> dos platos en uno, para los que quieren todo.</p>
+  </div>
+</section>
 
-  <section class="fotos" id="fotos">
-    <div class="wrap">
-      <h2>El local</h2>
-      <div class="photos">
-        <figure><img src="img/escabeche-v2.jpg" alt="Escabeche de pollo" loading="lazy"><figcaption>Escabeche de pollo<span>Uno de nuestros guisos</span></figcaption></figure>
-        <figure><img src="img/desayuno-v2.jpg" alt="Café con bocadillo de carne" loading="lazy"><figcaption>Café con bocadillo de carne<span>Desayunos de miércoles a domingo desde las 8:30</span></figcaption></figure>
-        <figure><img src="img/local-v2.jpg" alt="Barra y comedor de Buenazo!" loading="lazy"><figcaption>La barra<span>Cerveza fría y fútbol en la tele</span></figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="ops" id="opiniones">
-    <div class="wrap">
-      <h2>Lo que dicen en Google</h2>
-      <div class="ops-grid">
-        <a class="op" href="https://www.google.com/maps/place/?q=place_id:ChIJ14V6zlp3QQ0R4pONeQXErSc" target="_blank" rel="noopener"><span class="stars">★★★★★</span><q>La comida 100% auténtica. Muy rico y perfectamente presentado.</q><span class="who">H. A. · Local Guide</span></a>
-        <a class="op" href="https://www.google.com/maps/place/?q=place_id:ChIJ14V6zlp3QQ0R4pONeQXErSc" target="_blank" rel="noopener"><span class="stars">★★★★★</span><q>El arroz chaufa y el lomo saltado, espectaculares.</q><span class="who">Patricia R. · Local Guide</span></a>
-        <a class="op" href="https://www.google.com/maps/place/?q=place_id:ChIJ14V6zlp3QQ0R4pONeQXErSc" target="_blank" rel="noopener"><span class="stars">★★★★★</span><q>El chef Vladimir se lució, y la atención de Julio y Ángel, incomparable.</q><span class="who">Ángela C. · Local Guide</span></a>
-        <a class="op" href="https://www.google.com/maps/place/?q=place_id:ChIJ14V6zlp3QQ0R4pONeQXErSc" target="_blank" rel="noopener"><span class="stars">★★★★★</span><q>Muy buen trato y cerveza fría, no se puede pedir más.</q><span class="who">Reseña en Google</span></a>
-      </div>
-      <div class="ops-foot">
-        <span><b>4,6</b> <span class="stars">★★★★★</span> · 58 reseñas en Google</span>
-        <a class="btn" href="https://www.google.com/maps/place/?q=place_id:ChIJ14V6zlp3QQ0R4pONeQXErSc" target="_blank" rel="noopener">Ver todas en Google ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="visita" id="visita">
-    <div class="wrap">
+<!-- GALERÍA -->
+<section class="seccion" id="local">
+  <div class="wrap">
+    <div class="sec-cab">
       <div>
-        <h2>Horario</h2>
-        <ul class="hours" id="hours">
-          <li data-d="1"><span>Lunes</span><span>10:00 – 00:00</span></li>
-          <li data-d="2" class="off"><span>Martes</span><span>Cerrado</span></li>
-          <li data-d="3"><span>Miércoles</span><span>8:30 – 00:00</span></li>
-          <li data-d="4"><span>Jueves</span><span>8:30 – 00:00</span></li>
-          <li data-d="5"><span>Viernes</span><span>8:30 – 00:00</span></li>
-          <li data-d="6"><span>Sábado</span><span>8:30 – 00:00</span></li>
-          <li data-d="0"><span>Domingo</span><span>8:30 – 00:00</span></li>
-        </ul>
+        <span class="num reveal">( 03 — El local )</span>
+        <h2 class="reveal">De la cocina<br><em>a tu mesa.</em></h2>
+      </div>
+      <p class="reveal d1">Guisos de cuchara, desayunos desde las 8:30 y la barra de siempre, con cerveza fría y fútbol en la tele.</p>
+    </div>
+    <div class="galeria">
+      <figure class="g-alta reveal"><img src="img/lomo-saltado.jpg" alt="Lomo saltado con papas fritas y arroz"><figcaption><b>Lomo saltado</b><span>El que más nombran en Google</span></figcaption></figure>
+      <figure class="g-baja reveal d1"><img src="img/anticuchos.jpg" alt="Anticuchos a la parrilla"><figcaption><b>Anticuchos</b><span>A la parrilla, con su salsa</span></figcaption></figure>
+      <figure class="g-baja reveal d2"><img src="img/aji-gallina.jpg" alt="Ají de gallina con arroz"><figcaption><b>Ají de gallina</b><span>Crema amarilla, como en casa</span></figcaption></figure>
+      <figure class="g-baja reveal"><img src="img/local-v2.jpg" alt="La barra del local"><figcaption><b>La barra</b><span>Cerveza fría y fútbol en la tele</span></figcaption></figure>
+      <figure class="g-baja reveal d1"><img src="img/desayuno-v2.jpg" alt="Café con bocadillo"><figcaption><b>Desayunos</b><span>De miércoles a domingo desde las 8:30</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- JUEGO -->
+<section class="seccion juego" id="juego">
+  <div class="wrap juego-grid">
+    <div>
+      <span class="num reveal">( 04 — Mientras esperas )</span>
+      <h2 class="reveal">¿Cuánto sabes de <em>cocina peruana?</em></h2>
+      <p class="intro reveal d1">Cinco platos, cinco pistas. Juega mientras sale lo tuyo de la cocina y reta a los de tu mesa a superarte.</p>
+    </div>
+    <div class="tarjeta-juego reveal d1" id="juego-caja"></div>
+  </div>
+</section>
+
+<!-- OPINIONES -->
+<section class="seccion" id="opiniones">
+  <div class="wrap">
+    <span class="num reveal">( 05 — Opiniones )</span>
+    <div class="opiniones-grid">
+      <div class="nota-google reveal">
+        <div class="cifra">4,6</div>
+        <div class="estrellas">★★★★★</div>
+        <p>58 reseñas en Google.<br><a href="https://www.google.com/maps/search/?api=1&query=Buenazo+Bar+Restaurante+Plaza+de+la+Iglesia+7+Hoyo+de+Manzanares" target="_blank" rel="noopener">Ver todas en Google ↗</a></p>
       </div>
       <div>
-        <h2>Dónde estamos</h2>
-        <dl>
-          <div><dt>Dirección</dt><dd>Pl. de la Iglesia, 7<br>28240 Hoyo de Manzanares, Madrid</dd></div>
-          <div><dt>Teléfono y WhatsApp</dt><dd><a href="tel:+34640901674" id="tel" class="tel">640 90 16 74</a><button class="copy" type="button" id="copyTel">Copiar</button></dd></div>
-          <div><dt>Servicio</dt><dd>En el local, para llevar y a domicilio</dd></div>
-        </dl>
-        <div class="ctas duo">
-          <a class="btn wa" data-res href="https://wa.me/34640901674?text=Hola%2C%20quer%C3%ADa%20reservar%20en%20Buenazo!" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Reservar</a>
-          <a class="btn" href="https://www.google.com/maps/place/?q=place_id:ChIJ14V6zlp3QQ0R4pONeQXErSc" target="_blank" rel="noopener">Cómo llegar</a>
-        </div>
-        <div class="mapa"><iframe title="Mapa: Buenazo! en la Plaza de la Iglesia de Hoyo de Manzanares" src="https://maps.google.com/maps?q=Buenazo%20Bar%20Restaurante%2C%20Plaza%20de%20la%20Iglesia%207%2C%20Hoyo%20de%20Manzanares&z=16&output=embed" width="100%" height="240" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <figure class="resena reveal"><blockquote>«La comida 100% auténtica. Muy rico y perfectamente presentado.»</blockquote><figcaption>H. A. · Local Guide</figcaption></figure>
+        <figure class="resena reveal"><blockquote>«El arroz chaufa y el lomo saltado, espectaculares.»</blockquote><figcaption>Patricia R. · Local Guide</figcaption></figure>
+        <figure class="resena reveal"><blockquote>«El chef Vladimir se lució, y la atención de Julio y Ángel, incomparable.»</blockquote><figcaption>Ángela C. · Local Guide</figcaption></figure>
+        <figure class="resena reveal"><blockquote>«Muy buen trato y cerveza fría, no se puede pedir más.»</blockquote><figcaption>Reseña en Google</figcaption></figure>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- VISÍTANOS -->
+<section class="seccion" id="visitanos" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-cab">
+      <div>
+        <span class="num reveal">( 06 — Visítanos )</span>
+        <h2 class="reveal">En la Plaza<br><em>de la Iglesia.</em></h2>
+      </div>
+      <p class="reveal d1">En el local, para llevar y a domicilio. Reserva tu mesa por WhatsApp en menos de un minuto.</p>
+    </div>
+    <div class="visita-grid">
+      <div class="reveal">
+        <table class="horario" id="horario"></table>
+        <div class="contacto-datos">
+          <div><h4>Dirección</h4><p>Pl. de la Iglesia, 7<br>28240 Hoyo de Manzanares, Madrid</p></div>
+          <div><h4>Teléfono y WhatsApp</h4><p><a href="tel:+34640901674">640 90 16 74</a></p></div>
+        </div>
+        <div class="hero-ctas">
+          <button class="btn btn-rojo" data-abrir-reserva>Reservar mesa</button>
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Plaza+de+la+Iglesia+7+28240+Hoyo+de+Manzanares+Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </div>
+      <div class="mapa reveal d1">
+        <iframe title="Mapa de Buenazo en Hoyo de Manzanares" loading="lazy" src="https://www.google.com/maps?q=Plaza+de+la+Iglesia+7,+28240+Hoyo+de+Manzanares,+Madrid&output=embed"></iframe>
+        <div class="mapa-tarjeta">
+          <b>Estamos aquí</b>
+          <p>Plaza de la Iglesia, 7. El corazón de Hoyo, a un paso de todo.</p>
+          <a class="btn btn-rojo" href="https://www.google.com/maps/dir/?api=1&destination=Plaza+de+la+Iglesia+7+28240+Hoyo+de+Manzanares+Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© Buenazo! Bar Restaurante · Hoyo de Manzanares</span>
-    <span class="legal"><a href="legal.html">Aviso legal y privacidad</a><a href="https://lacedev.com" target="_blank" rel="noopener">Web hecha por Lace</a></span>
+    <p class="mega">¡Buenazo<em>!</em></p>
+    <div class="pie-links">
+      <span>© Buenazo! Bar Restaurante · Hoyo de Manzanares</span>
+      <span><a href="legal.html">Aviso legal y privacidad</a></span>
+      <span>Web hecha por <a href="https://lacedev.com" target="_blank" rel="noopener">Lace</a></span>
+    </div>
   </div>
 </footer>
 
-<a class="wa-float" id="waf" href="https://wa.me/34640901674?text=Hola%20Buenazo!" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+<div class="barra-pedido" id="barra-pedido">
+  <span class="resumen" id="barra-resumen"></span>
+  <button id="ver-pedido">Ver pedido</button>
+</div>
+
+<a class="flotante" href="https://wa.me/34640901674" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.8 11.8 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+</a>
+
+<dialog id="dialogo-pedido">
+  <div class="dialogo">
+    <button class="cerrar" data-cerrar aria-label="Cerrar">✕</button>
+    <h3>Tu pedido</h3>
+    <p class="sub">Se abre WhatsApp con tu pedido escrito. Se paga en el local.</p>
+    <div id="lineas-pedido"></div>
+    <div class="total"><span>Total</span><span id="total-pedido">0,00 €</span></div>
+    <div class="modos" id="modos">
+      <button class="modo activo" data-modo="llevar">Para llevar</button>
+      <button class="modo" data-modo="domicilio">A domicilio</button>
+      <button class="modo" data-modo="mesa">En mi mesa</button>
+    </div>
+    <div id="campos-pedido"></div>
+    <p class="aviso" id="aviso-pedido"></p>
+    <button class="btn btn-rojo btn-ancho" id="enviar-pedido">Enviar pedido por WhatsApp</button>
+  </div>
+</dialog>
+
+<dialog id="dialogo-reserva">
+  <div class="dialogo">
+    <button class="cerrar" data-cerrar aria-label="Cerrar">✕</button>
+    <h3>Reservar mesa</h3>
+    <p class="sub">Se abre WhatsApp con tu reserva escrita. Queda confirmada cuando te respondemos.</p>
+    <div class="campo"><label for="res-dia">Día</label><input type="date" id="res-dia"></div>
+    <div class="campo"><label for="res-hora">Hora</label><select id="res-hora"></select></div>
+    <div class="campo"><label for="res-personas">Personas</label><select id="res-personas"></select></div>
+    <div class="campo"><label for="res-nombre">Tu nombre</label><input type="text" id="res-nombre" placeholder="Para la reserva"></div>
+    <div class="campo"><label for="res-notas">Notas y alergias</label><textarea id="res-notas" rows="2" placeholder="Opcional"></textarea></div>
+    <p class="aviso">Los martes cerramos. Si el día elegido no tiene horas disponibles, prueba otro.</p>
+    <button class="btn btn-rojo btn-ancho" id="enviar-reserva">Enviar reserva por WhatsApp</button>
+  </div>
+</dialog>
 
 <script>
-(function(){
-  var b=document.getElementById('burger'),p=document.getElementById('panel'),h=document.querySelector('.top');
-  function set(o){p.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');}
-  b.addEventListener('click',function(e){e.stopPropagation();set(p.hidden);});
-  p.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
-  document.addEventListener('click',function(e){if(!p.hidden&&!h.contains(e.target))set(false);});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus();}});
-  window.addEventListener('resize',function(){if(innerWidth>820)set(false);});
-  try{var el=document.querySelector('#hours li[data-d="'+new Date().getDay()+'"]');if(el)el.classList.add('today');}catch(e){}
-  document.getElementById('copyTel').addEventListener('click',function(){
-    var bt=this,txt=document.getElementById('tel').textContent;
-    var done=function(){bt.textContent='Copiado';setTimeout(function(){bt.textContent='Copiar'},1600)};
-    var sel=function(){var r=document.createRange();r.selectNodeContents(document.getElementById('tel'));var s=getSelection();s.removeAllRanges();s.addRange(r)};
-    try{navigator.clipboard.writeText(txt).then(done,sel)}catch(e){sel()}
+const WA = '34640901674';
+const CARTA = [
+  {cat:'Entrantes', platos:[
+    ['Papa a la huancaína',10.50,'Papas con crema de ají amarillo, queso, leche, huevo y aceituna.'],
+    ['Causa limeña',10.50,'Capas de papa rellena con ají y limón. Bien fresquita.'],
+    ['Anticuchos',12.50,'Brochetitas de corazón de res bien sazonadas, con salsas clásicas.','img/anticuchos.jpg'],
+    ['Papa rellena',10.50,'Papa frita por fuera, rellena de carne y huevo.'],
+    ['Tamales',8.50,'De pollo, envueltos en hoja y al vapor.']
+  ]},
+  {cat:'Marinos', platos:[
+    ['Ceviche mixto',21.00,'Pescado y mariscos con su limón, ají y cebolla.','img/ceviche.jpg'],
+    ['Ceviche de pescado',18.50,'El clásico: pescado en limón con cebolla, ají y batata.'],
+    ['Arroz con mariscos',19.50,'Arrocito sabroso con mariscos, ají y todo el sabor del mar.'],
+    ['Pescado frito con arroz y yuca',18.50,'Filete crocante con arroz y yuca. Pa\u2019 repetir.']
+  ]},
+  {cat:'Criollos', platos:[
+    ['Lomo saltado',19.50,'Carne salteada con cebolla, tomate, papas fritas y arroz.','img/lomo-saltado.jpg'],
+    ['Ají de gallina',19.50,'Pollito en crema amarilla con arroz.','img/aji-gallina.jpg'],
+    ['Tallarín saltado',18.50,'Fideos salteados con carne o pollo, verduras y toque oriental.'],
+    ['Mostrito',16.90,'Chaufa con pollo frito y papitas. Bien power.'],
+    ['Arroz chaufa',14.50,'El arroz frito peruano, con huevo, carne y sazón oriental.'],
+    ['Ronda de alitas',10.50,'Alitas crocantes en distintas salsas.']
+  ]},
+  {cat:'Dúos', platos:[
+    ['Dúo marino',18.90,'Ceviche y arroz con mariscos. Para los que quieren todo.'],
+    ['Dúo chalaco',18.90,'Ceviche con pescado frito. Pa\u2019 sentirte en la costa.'],
+    ['Dúo limeño',18.90,'Ají de gallina con chaufa. Lo mejor de Lima.']
+  ]}
+];
+const eur = n => n.toFixed(2).replace('.',',') + ' €';
+
+/* Marquee */
+const platosMarquee = ['Ceviche','Lomo saltado','Ají de gallina','Arroz chaufa','Anticuchos','Causa limeña','Dúos','Desayunos'];
+const mitad = platosMarquee.map(p => p + ' <em>·</em> ').join('');
+document.getElementById('marquee').innerHTML = mitad + mitad;
+
+/* Carta + pedido */
+const pedido = new Map();
+const contPlatos = document.getElementById('platos');
+const contFiltros = document.getElementById('filtros');
+CARTA.forEach((grupo, gi) => {
+  const b = document.createElement('button');
+  b.className = 'filtro' + (gi === 0 ? ' activo' : '');
+  b.textContent = grupo.cat;
+  b.onclick = () => {
+    document.querySelectorAll('.filtro').forEach(f => f.classList.remove('activo'));
+    b.classList.add('activo');
+    document.querySelectorAll('.plato').forEach(p => p.classList.toggle('oculto', p.dataset.cat !== grupo.cat));
+  };
+  contFiltros.appendChild(b);
+  grupo.platos.forEach(([nombre, precio, desc, foto]) => {
+    const art = document.createElement('article');
+    art.className = 'plato' + (gi === 0 ? '' : ' oculto');
+    art.dataset.cat = grupo.cat;
+    art.innerHTML = (foto ? `<img class="mini" src="${foto}" alt="${nombre}" loading="lazy">` : '') +
+      `<div class="info"><h3>${nombre}</h3><p>${desc}</p></div>` +
+      `<span class="precio">${eur(precio)}</span><span class="accion"></span>`;
+    contPlatos.appendChild(art);
+    pintarAccion(art.querySelector('.accion'), nombre, precio);
   });
-})();
-
-/* ---- altura real de la cabecera (para que nada quede tapado) ---- */
-(function(){var h=document.querySelector('.top');function s(){document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}s();addEventListener('resize',s);addEventListener('load',s)})();
-
-/* ---- estado en directo (hora de Madrid) ---- */
-(function(){
-  var H={0:[510,1440],1:[600,1440],2:null,3:[510,1440],4:[510,1440],5:[510,1440],6:[510,1440]};
-  var names=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-  function now(){try{var p=new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=x.value});var w=['dom','lun','mar','mié','jue','vie','sáb'].indexOf(o.weekday.replace('.','').toLowerCase());return {d:w<0?new Date().getDay():w,m:(+o.hour%24)*60+(+o.minute)}}catch(e){var t=new Date();return {d:t.getDay(),m:t.getHours()*60+t.getMinutes()}}}
-  function hm(m){var h=Math.floor(m/60)%24,mm=m%60;return h+':'+(mm<10?'0':'')+mm}
-  function upd(){
-    var el=document.getElementById('live');if(!el)return;var n=now(),h=H[n.d],txt,open=false;
-    if(h&&n.m>=h[0]&&n.m<h[1]){open=true;txt=['Abierto ahora','hasta las 00:00']}
-    else if(h&&n.m<h[0]){txt=['Cerrado ahora','abrimos hoy a las '+hm(h[0])]}
-    else{for(var i=1;i<8;i++){var d=(n.d+i)%7;if(H[d]){txt=['Cerrado ahora','abrimos '+(i===1?'mañana':'el '+names[d])+' a las '+hm(H[d][0])];break}}}
-    el.classList.toggle('off',!open);var sp=el.querySelector('span');sp.innerHTML='';var b=document.createElement('b');b.textContent=txt[0];var sm=document.createElement('small');sm.textContent=txt[1];sp.appendChild(b);sp.appendChild(sm);
-  }
-  upd();setInterval(upd,60000);
-})();
-
-/* ---- carta: pestañas ---- */
-(function(){
-  var chips=[].slice.call(document.querySelectorAll('#chips a'));
-  var secs=chips.map(function(a){return document.querySelector(a.getAttribute('href'))});
-  function on(i){chips.forEach(function(c,j){c.classList.toggle('on',i===j)});var c=chips[i];if(c&&c.parentNode.scrollWidth>c.parentNode.clientWidth)c.parentNode.scrollTo({left:c.offsetLeft-20,behavior:'smooth'})}
-  var cur=-1,tk=false;
-  function pick(){tk=false;var k=0;secs.forEach(function(s,j){if(s&&s.getBoundingClientRect().top<230)k=j});if(k!==cur){cur=k;on(k)}}
-  addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(pick)}},{passive:true});pick();
-})();
-
-/* ---- pedido por WhatsApp ---- */
-(function(){
-  var TEL='34640901674',cart={},order=[];
-  var mesa=(new URLSearchParams(location.search).get('mesa')||'').replace(/[^0-9A-Za-z]/g,'').slice(0,4);
-  if(mesa){var b=document.getElementById('mesaBanner');b.hidden=false;document.getElementById('mesaN').textContent='mesa '+mesa}
-  var mode=mesa?'mesa':'llevar';
-  function eur(n){return n.toFixed(2).replace('.',',')+' €'}
-  document.querySelectorAll('.dish').forEach(function(d,i){
-    var row=d.querySelector('.row'),name=row.querySelector('b').textContent.trim(),pe=row.querySelector('.p'),price=parseFloat(pe.textContent.replace(',','.'));
-    var rt=document.createElement('div');rt.className='rt';pe.parentNode.insertBefore(rt,pe);rt.appendChild(pe);
-    var bt=document.createElement('button');bt.type='button';bt.className='add';bt.textContent='+';bt.setAttribute('aria-label','Añadir '+name+' al pedido');
-    rt.appendChild(bt);var id='d'+i;cart[id]={n:name,p:price,q:0,btn:bt};
-    bt.addEventListener('click',function(){cart[id].q++;if(order.indexOf(id)<0)order.push(id);render();bump()});
+});
+function pintarAccion(zona, nombre, precio){
+  const n = pedido.get(nombre)?.n || 0;
+  zona.innerHTML = n === 0
+    ? `<button class="add" aria-label="Añadir ${nombre}">+</button>`
+    : `<span class="contador"><button data-d="-1" aria-label="Quitar uno">−</button><b>${n}</b><button data-d="1" aria-label="Añadir uno">+</button></span>`;
+  zona.querySelectorAll('button').forEach(btn => btn.onclick = () => {
+    const d = btn.dataset.d ? parseInt(btn.dataset.d) : 1;
+    const actual = (pedido.get(nombre)?.n || 0) + d;
+    if (actual <= 0) pedido.delete(nombre); else pedido.set(nombre, {precio, n: actual});
+    pintarAccion(zona, nombre, precio);
+    pintarBarra();
+    if (document.getElementById('dialogo-pedido').open) pintarLineas();
   });
-  var bar=document.createElement('div');bar.className='obar';bar.innerHTML='<div><small id="oc"></small><b id="ot"></b></div><button type="button" id="ov">Ver pedido</button>';document.body.appendChild(bar);
-  var bg=document.createElement('div');bg.className='sheet-bg';document.body.appendChild(bg);
-  var sh=document.createElement('div');sh.className='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Tu pedido');
-  sh.innerHTML='<div class="grab"></div><h3>Tu pedido<button class="x" type="button" aria-label="Cerrar">×</button></h3><ul class="ol" id="ol"></ul>'+
-   '<div class="seg" id="seg"><button type="button" data-m="llevar">Para llevar</button><button type="button" data-m="domicilio">A domicilio</button><button type="button" data-m="mesa">En mi mesa</button></div>'+
-   '<label class="fld" id="fMesa"><span>Número de mesa</span><input id="iMesa" inputmode="numeric" maxlength="4" placeholder="Ej. 4"></label>'+
-   '<label class="fld" id="fDir"><span>Dirección de entrega</span><input id="iDir" autocomplete="street-address" placeholder="Calle, número, piso"></label>'+
-   '<label class="fld" id="fNom"><span>Tu nombre</span><input id="iNom" autocomplete="given-name" placeholder="Para avisarte"></label>'+
-   '<label class="fld" id="fHora"><span id="lHora">¿A qué hora pasas?</span><select id="iHora"></select></label>'+
-   '<label class="fld"><span>Notas y alergias</span><textarea id="iNotas" maxlength="300" placeholder="Sin cebolla, poco picante, alergia al marisco…"></textarea></label>'+
-   '<div class="tot"><span>Total</span><b id="tt"></b></div>'+
-   '<a class="btn red send" id="snd" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Enviar pedido por WhatsApp</a>'+
-   '<p class="fine" id="fine"></p>';
-  document.body.appendChild(sh);
-  var hs=sh.querySelector('#iHora');['Lo antes posible','En 30 minutos','En 45 minutos','En 1 hora'].forEach(function(t){var o=document.createElement('option');o.textContent=t;hs.appendChild(o)});
-  if(mesa)sh.querySelector('#iMesa').value=mesa;
-  function total(){var t=0,c=0;order.forEach(function(id){t+=cart[id].p*cart[id].q;c+=cart[id].q});return {t:t,c:c}}
-  var FINE={llevar:'Se abre WhatsApp con tu pedido escrito. Te confirmamos por ahí. Se paga al recoger.',domicilio:'Se abre WhatsApp con tu pedido escrito. Te confirmamos por ahí si llegamos a tu zona y el coste del envío.',mesa:'Se abre WhatsApp con tu pedido escrito. Te lo llevamos a la mesa y se paga en el local.'};
-  function setMode(m){mode=m;sh.querySelectorAll('#seg button').forEach(function(b){b.classList.toggle('on',b.dataset.m===m)});sh.querySelector('#fMesa').hidden=m!=='mesa';sh.querySelector('#fDir').hidden=m!=='domicilio';sh.querySelector('#fHora').hidden=m==='mesa';sh.querySelector('#lHora').textContent=m==='domicilio'?'¿Para cuándo?':'¿A qué hora pasas?';sh.querySelector('#iNom').placeholder=m==='mesa'?'Opcional':'Para avisarte';sh.querySelector('#fine').textContent=FINE[m];sh.querySelector('#fDir').classList.remove('err');link()}
-  function link(){
-    var L=['Hola Buenazo! Quiero hacer un pedido:',''];
-    order.forEach(function(id){var x=cart[id];if(x.q)L.push('• '+x.q+' × '+x.n+' ('+eur(x.p*x.q)+')')});
-    L.push('','Total: '+eur(total().t));
-    L.push('');
-    if(mode==='mesa')L.push('En la mesa '+(sh.querySelector('#iMesa').value||'?'));
-    else if(mode==='domicilio'){L.push('A domicilio: '+hs.value);L.push('Dirección: '+(sh.querySelector('#iDir').value.trim()||'(la indico ahora)'))}
-    else L.push('Para llevar: '+hs.value);
-    var nm=sh.querySelector('#iNom').value.trim();if(nm)L.push('Nombre: '+nm);
-    var nt=sh.querySelector('#iNotas').value.trim();if(nt)L.push('Notas y alergias: '+nt);
-    sh.querySelector('#snd').href='https://wa.me/'+TEL+'?text='+encodeURIComponent(L.join('\n'));
+}
+function totalPedido(){ let t = 0, n = 0; pedido.forEach(({precio, n: c}) => { t += precio * c; n += c; }); return {t, n}; }
+function pintarBarra(){
+  const {t, n} = totalPedido();
+  const barra = document.getElementById('barra-pedido');
+  barra.classList.toggle('visible', n > 0);
+  document.getElementById('barra-resumen').innerHTML = n ? `${n} plato${n > 1 ? 's' : ''} · <b>${eur(t)}</b>` : '';
+}
+const dlgPedido = document.getElementById('dialogo-pedido');
+document.getElementById('ver-pedido').onclick = () => { pintarLineas(); pintarCampos(); dlgPedido.showModal(); };
+function pintarLineas(){
+  const caja = document.getElementById('lineas-pedido');
+  caja.innerHTML = '';
+  if (!pedido.size) caja.innerHTML = '<p class="aviso">Tu pedido está vacío. Añade platos desde la carta.</p>';
+  pedido.forEach(({precio, n}, nombre) => {
+    const fila = document.createElement('div');
+    fila.className = 'linea-pedido';
+    fila.innerHTML = `<span class="nombre">${nombre}</span><span class="accion"></span><b>${eur(precio * n)}</b>`;
+    caja.appendChild(fila);
+    pintarAccion(fila.querySelector('.accion'), nombre, precio);
+  });
+  document.getElementById('total-pedido').textContent = eur(totalPedido().t);
+}
+let modo = 'llevar';
+const params = new URLSearchParams(location.search);
+if (params.get('mesa')) modo = 'mesa';
+document.querySelectorAll('#modos .modo').forEach(b => {
+  b.classList.toggle('activo', b.dataset.modo === modo);
+  b.onclick = () => {
+    modo = b.dataset.modo;
+    document.querySelectorAll('#modos .modo').forEach(x => x.classList.toggle('activo', x === b));
+    pintarCampos();
+  };
+});
+function pintarCampos(){
+  const caja = document.getElementById('campos-pedido');
+  const aviso = document.getElementById('aviso-pedido');
+  if (modo === 'llevar'){
+    caja.innerHTML = `<div class="campo"><label>Tu nombre</label><input id="p-nombre" placeholder="Para avisarte"></div>
+      <div class="campo"><label>Hora de recogida</label><input id="p-hora" type="time"></div>
+      <div class="campo"><label>Notas y alergias</label><textarea id="p-notas" rows="2" placeholder="Opcional"></textarea></div>`;
+    aviso.textContent = 'Te lo preparamos y lo recoges en la barra. Se paga en el local.';
+  } else if (modo === 'domicilio'){
+    caja.innerHTML = `<div class="campo"><label>Tu nombre</label><input id="p-nombre" placeholder="Para avisarte"></div>
+      <div class="campo"><label>Dirección</label><input id="p-direccion" placeholder="Calle, número, piso"></div>
+      <div class="campo"><label>Notas y alergias</label><textarea id="p-notas" rows="2" placeholder="Opcional"></textarea></div>`;
+    aviso.textContent = 'Te confirmamos por WhatsApp el tiempo de entrega y el coste del envío según la zona.';
+  } else {
+    caja.innerHTML = `<div class="campo"><label>Número de mesa</label><input id="p-mesa" inputmode="numeric" placeholder="Ej. 4" value="${params.get('mesa') || ''}"></div>
+      <div class="campo"><label>Tu nombre</label><input id="p-nombre" placeholder="Opcional"></div>
+      <div class="campo"><label>Notas y alergias</label><textarea id="p-notas" rows="2" placeholder="Opcional"></textarea></div>`;
+    aviso.textContent = 'Se abre WhatsApp con tu pedido escrito. Te lo llevamos a la mesa y se paga en el local.';
   }
-  function render(){
-    var t=total();
-    order.forEach(function(id){var x=cart[id];x.btn.classList.toggle('in',x.q>0);x.btn.textContent=x.q>0?x.q:'+'});
-    bar.querySelector('#oc').textContent=t.c+(t.c===1?' plato':' platos');bar.querySelector('#ot').textContent=eur(t.t);
-    bar.classList.toggle('show',t.c>0);document.body.classList.toggle('has-order',t.c>0);window.__hasOrder=t.c>0;waf();
-    var ol=sh.querySelector('#ol');ol.innerHTML='';
-    order.forEach(function(id){var x=cart[id];if(!x.q)return;var li=document.createElement('li');
-      li.innerHTML='<div class="n"></div><div class="qty"><button type="button" aria-label="Quitar uno">−</button><span></span><button type="button" aria-label="Añadir uno">+</button></div>';
-      li.querySelector('.n').textContent=x.n;var sm=document.createElement('small');sm.textContent=eur(x.p*x.q);li.querySelector('.n').appendChild(sm);
-      li.querySelector('.qty span').textContent=x.q;
-      var bs=li.querySelectorAll('.qty button');bs[0].onclick=function(){x.q--;render()};bs[1].onclick=function(){x.q++;render()};ol.appendChild(li)});
-    sh.querySelector('#tt').textContent=eur(t.t);link();
-    if(!t.c)close();
-  }
-  function waf(){var w=document.getElementById('waf'),h=innerHeight,cov=false;['carta','juego'].forEach(function(id){var r=document.getElementById(id).getBoundingClientRect();if(r.top<h-40&&r.bottom>h-90)cov=true});w.classList.toggle('hide',cov||!!window.__hasOrder)}
-  addEventListener('scroll',function(){requestAnimationFrame(waf)},{passive:true});
-  function bump(){bar.animate&&bar.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:260})}
-  function open(){sh.classList.add('show');bg.classList.add('show')}
-  function close(){sh.classList.remove('show');bg.classList.remove('show')}
-  bar.querySelector('#ov').onclick=open;bg.onclick=close;sh.querySelector('.x').onclick=close;
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-  sh.querySelectorAll('#seg button').forEach(function(b){b.onclick=function(){setMode(b.dataset.m)}});
-  ['#iMesa','#iNom','#iDir','#iNotas'].forEach(function(s){sh.querySelector(s).addEventListener('input',function(){if(s==='#iDir')sh.querySelector('#fDir').classList.remove('err');link()})});hs.onchange=link;
-  sh.querySelector('#snd').addEventListener('click',function(e){if(mode==='domicilio'&&!sh.querySelector('#iDir').value.trim()){e.preventDefault();sh.querySelector('#fDir').classList.add('err');sh.querySelector('#iDir').focus()}});
-  setMode(mode);render();
-})();
+}
+document.getElementById('enviar-pedido').onclick = () => {
+  if (!pedido.size) return;
+  const val = id => document.getElementById(id)?.value.trim() || '';
+  const lineas = [...pedido].map(([nombre, {precio, n}]) => `· ${n} × ${nombre} — ${eur(precio * n)}`);
+  let texto = `¡Hola Buenazo! Quiero hacer un pedido:\n${lineas.join('\n')}\nTotal: ${eur(totalPedido().t)}`;
+  if (modo === 'llevar') texto += `\nPara llevar${val('p-hora') ? ' a las ' + val('p-hora') : ''}.`;
+  if (modo === 'domicilio') texto += `\nA domicilio${val('p-direccion') ? ': ' + val('p-direccion') : ''}.`;
+  if (modo === 'mesa') texto += `\nEstoy en la mesa ${val('p-mesa') || '—'}.`;
+  if (val('p-nombre')) texto += `\nSoy ${val('p-nombre')}.`;
+  if (val('p-notas')) texto += `\nNotas: ${val('p-notas')}`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(texto)}`, '_blank');
+};
 
+/* Reserva */
+const dlgReserva = document.getElementById('dialogo-reserva');
+document.querySelectorAll('[data-abrir-reserva]').forEach(b => b.onclick = () => { prepararReserva(); dlgReserva.showModal(); });
+document.querySelectorAll('[data-cerrar]').forEach(b => b.onclick = () => b.closest('dialog').close());
+const HORARIO = {0:[8.5,24],1:[10,24],2:null,3:[8.5,24],4:[8.5,24],5:[8.5,24],6:[8.5,24]};
+function prepararReserva(){
+  const dia = document.getElementById('res-dia');
+  const hoy = new Date();
+  dia.min = hoy.toISOString().slice(0,10);
+  if (!dia.value) dia.value = dia.min;
+  const personas = document.getElementById('res-personas');
+  if (!personas.options.length){
+    for (let i = 1; i <= 10; i++) personas.add(new Option(i + (i === 1 ? ' persona' : ' personas'), i));
+    personas.add(new Option('Más de 10', 'más de 10'));
+    personas.value = 2;
+  }
+  pintarHoras();
+  dia.onchange = pintarHoras;
+}
+function pintarHoras(){
+  const dia = document.getElementById('res-dia');
+  const hora = document.getElementById('res-hora');
+  hora.innerHTML = '';
+  const fecha = new Date(dia.value + 'T12:00:00');
+  const tramo = HORARIO[fecha.getDay()];
+  if (!tramo){ hora.add(new Option('Martes cerrado', '')); return; }
+  for (let h = Math.ceil(tramo[0]); h <= 23; h++){
+    for (const m of [0, 30]){
+      if (h + m/60 < tramo[0] + 0.5) continue;
+      const txt = String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0');
+      hora.add(new Option(txt, txt));
+    }
+  }
+  hora.value = '14:00';
+}
+document.getElementById('enviar-reserva').onclick = () => {
+  const dia = document.getElementById('res-dia').value;
+  const hora = document.getElementById('res-hora').value;
+  if (!dia || !hora) return;
+  const fecha = new Date(dia + 'T12:00:00').toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'});
+  const nombre = document.getElementById('res-nombre').value.trim();
+  const notas = document.getElementById('res-notas').value.trim();
+  let texto = `¡Hola Buenazo! Quiero reservar mesa para ${document.getElementById('res-personas').value} personas el ${fecha} a las ${hora}.`;
+  if (nombre) texto += `\nSoy ${nombre}.`;
+  if (notas) texto += `\nNotas: ${notas}`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(texto)}`, '_blank');
+};
 
-/* ---- reserva: fecha, hora y personas ---- */
-(function(){
-  var TEL='34640901674',DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-  var bg=document.createElement('div');bg.className='sheet-bg';document.body.appendChild(bg);
-  var sh=document.createElement('div');sh.className='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Reservar mesa');
-  sh.innerHTML='<div class="grab"></div><h3>Reservar mesa<button class="x" type="button" aria-label="Cerrar">×</button></h3>'+
-   '<div class="two"><label class="fld"><span>Día</span><input type="date" id="rDia"></label><label class="fld"><span>Hora</span><select id="rHora"></select></label></div>'+
-   '<p class="warn" id="rWarn" hidden></p>'+
-   '<label class="fld"><span>Personas</span><select id="rPax"></select></label>'+
-   '<label class="fld"><span>Nombre</span><input id="rNom" autocomplete="name" placeholder="A nombre de…"></label>'+
-   '<label class="fld"><span>Notas y alergias</span><textarea id="rNotas" maxlength="300" placeholder="Trona, celíacos, cumpleaños…"></textarea></label>'+
-   '<a class="btn wa send" id="rSnd" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Enviar reserva por WhatsApp</a>'+
-   '<p class="fine">Se abre WhatsApp con tu reserva escrita. Queda confirmada cuando te respondemos.</p>';
-  document.body.appendChild(sh);
-  var $=function(q){return sh.querySelector(q)},dia=$('#rDia'),hora=$('#rHora'),pax=$('#rPax'),warn=$('#rWarn'),snd=$('#rSnd');
-  for(var p=1;p<=10;p++){var o=document.createElement('option');o.value=p;o.textContent=p+(p===1?' persona':' personas');if(p===2)o.selected=true;pax.appendChild(o)}
-  var o2=document.createElement('option');o2.value='Más de 10';o2.textContent='Más de 10';pax.appendChild(o2);
-  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
-  function parse(v){var a=v.split('-');return new Date(+a[0],+a[1]-1,+a[2])}
-  var hoy=new Date();dia.min=iso(hoy);var ini=new Date(hoy);if(ini.getDay()===2)ini.setDate(ini.getDate()+1);dia.value=iso(ini);
-  function slots(){
-    var cur=hora.value;hora.innerHTML='';warn.hidden=true;
-    if(!dia.value){return}
-    var d=parse(dia.value),now=new Date(),esHoy=iso(d)===iso(now),lim=esHoy?now.getHours()*60+now.getMinutes()+30:0;
-    if(d.getDay()===2){warn.textContent='Los martes cerramos. Elige otro día.';warn.hidden=false;return}
-    for(var m=12*60+30;m<=23*60;m+=30){if(m<lim)continue;var t=Math.floor(m/60)+':'+('0'+m%60).slice(-2),o=document.createElement('option');o.textContent=t;if(t===cur)o.selected=true;hora.appendChild(o)}
-    if(!hora.options.length){warn.textContent='Hoy ya no quedan horas. Elige otro día.';warn.hidden=false}
-  }
-  function link(){
-    var ok=!!dia.value&&hora.options.length>0;snd.classList.toggle('off',!ok);
-    if(!ok){snd.removeAttribute('href');return}
-    var d=parse(dia.value),L=['Hola Buenazo! Quiero reservar mesa:','','Día: '+DIAS[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1),'Hora: '+hora.value,'Personas: '+pax.value];
-    var n=$('#rNom').value.trim();if(n)L.push('Nombre: '+n);
-    var nt=$('#rNotas').value.trim();if(nt)L.push('Notas y alergias: '+nt);
-    snd.href='https://wa.me/'+TEL+'?text='+encodeURIComponent(L.join('\n'));
-  }
-  function open(){slots();link();sh.classList.add('show');bg.classList.add('show')}
-  function close(){sh.classList.remove('show');bg.classList.remove('show')}
-  dia.addEventListener('change',function(){slots();link()});
-  [hora,pax].forEach(function(e){e.addEventListener('change',link)});
-  ['#rNom','#rNotas'].forEach(function(q){$(q).addEventListener('input',link)});
-  bg.onclick=close;$('.x').onclick=close;
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-  document.querySelectorAll('[data-res]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open()})});
-})();
+/* Horario y estado */
+const DIAS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const ORDEN = [1,2,3,4,5,6,0];
+const fmt = h => String(Math.floor(h)).padStart(2,'0') + ':' + (h % 1 ? '30' : '00');
+const tabla = document.getElementById('horario');
+const hoyIdx = new Date().getDay();
+ORDEN.forEach(d => {
+  const tramo = HORARIO[d];
+  const tr = document.createElement('tr');
+  if (d === hoyIdx) tr.className = 'hoy';
+  tr.innerHTML = `<td>${DIAS[d]}${d === hoyIdx ? ' · hoy' : ''}</td><td>${tramo ? fmt(tramo[0]) + ' – ' + (tramo[1] === 24 ? '00:00' : fmt(tramo[1])) : 'Cerrado'}</td>`;
+  tabla.appendChild(tr);
+});
+function pintarEstado(){
+  const ahora = new Date();
+  const tramo = HORARIO[ahora.getDay()];
+  const h = ahora.getHours() + ahora.getMinutes() / 60;
+  const abierto = tramo && h >= tramo[0] && h < tramo[1];
+  const caja = document.getElementById('estado');
+  caja.classList.toggle('cerrado', !abierto);
+  document.getElementById('estado-texto').textContent = abierto
+    ? 'Abierto ahora · hasta las 00:00'
+    : (tramo && h < tramo[0] ? 'Abrimos hoy a las ' + fmt(tramo[0]) : 'Cerrado ahora · nos vemos mañana');
+}
+pintarEstado(); setInterval(pintarEstado, 60000);
 
-/* ---- juego: adivina el plato ---- */
-(function(){
-  var Q=[
-    {c:'Pescado crudo "cocinado" solo con limón, con cebolla morada, ají y batata.',o:['Ceviche','Causa limeña','Tamal'],a:0,f:'Es el plato que más nombran nuestros clientes.'},
-    {c:'Ternera salteada al wok con cebolla y tomate… y lleva patatas fritas Y arroz.',o:['Ají de gallina','Lomo saltado','Arroz chaufa'],a:1,f:'Patatas fritas y arroz en el mismo plato: así se come en Perú.'},
-    {c:'Arroz frito al estilo chino-peruano, con huevo y un toque de soja.',o:['Arroz con mariscos','Mostrito','Arroz chaufa'],a:2,f:'Herencia de la cocina china en Lima, la "chifa".'},
-    {c:'Brochetas de corazón de res a la parrilla. Un clásico de la calle en Lima.',o:['Anticuchos','Papa rellena','Alitas'],a:0,f:'Aquí los tienes de entrante, 12,50 €.'},
-    {c:'Pollo deshilachado en una crema amarilla de ají, servido con arroz.',o:['Tallarín saltado','Ají de gallina','Dúo limeño'],a:1,f:'Y si lo quieres con chaufa, pide el dúo limeño.'}
-  ];
-  var el=document.getElementById('quiz'),i=0,res=[],L='ABC',C=['#f2b31c','#fff','#5b8c2a','#d82a29','#1b1715'];
-  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function hits(){return res.filter(Boolean).length}
-  function burst(x,y,n,host){if(RM)return;host=host||el;for(var k=0;k<n;k++){var p=document.createElement('i');p.className='cf';var an=Math.random()*Math.PI*2,d=60+Math.random()*90;
-    p.style.cssText='left:'+x+'px;top:'+y+'px;background:'+C[k%C.length]+';--x:'+Math.cos(an)*d+'px;--y:'+(Math.sin(an)*d-40)+'px;--r:'+(Math.random()*720-360)+'deg;animation-delay:'+(Math.random()*.08)+'s';
-    host.appendChild(p);setTimeout(function(q){return function(){q.remove()}}(p),1100)}}
-  function head(){return '<div class="qtop"><span class="qn">Plato <b>'+Math.min(i+1,5)+'</b>/5</span><span class="qs">⭐ '+hits()+'</span></div><div class="qbar"><i style="width:'+(i/Q.length*100)+'%"></i></div>'}
-  function end(){var ok=hits();
-    var msg=ok===5?'¡Eres más peruano que el ají amarillo!':ok>=3?'Nada mal. Ahora toca probarlos todos.':'Pues ya sabes qué pedir para aprender.';
-    var emo=ok===5?'🏆':ok>=3?'🔥':'🌶️';
-    el.innerHTML=head().replace('Plato <b>5</b>/5','Resultado')+'<div class="end"><div class="emo'+(ok<3?' sad':'')+'">'+emo+'</div><div class="big"><span id="cnt">0</span>/5</div><div class="stars5">'+Q.map(function(_,k){return '<i class="'+(res[k]?'on':'')+'" style="animation-delay:'+(.15+k*.12)+'s">★</i>'}).join('')+'</div><p>'+msg+'</p><div class="ctas duo"><button class="btn red" type="button" id="again">Jugar otra vez</button><a class="btn" href="#carta">Ir a la carta</a></div></div>';
-    el.querySelector('.qbar i').style.width='100%';
-    var c=el.querySelector('#cnt'),n=0;(function up(){c.textContent=n;if(n<ok){n++;setTimeout(up,RM?0:140)}})();
-    if(ok>=3){var r=el.getBoundingClientRect();setTimeout(function(){burst(r.width*.3,90,14);burst(r.width*.7,90,14)},250)}
-    el.querySelector('#again').onclick=function(){i=0;res=[];show()}}
-  function show(){
-    el.classList.remove('shake');
-    if(i>=Q.length)return end();
-    var q=Q[i];el.innerHTML=head()+'<div class="qbody"><div class="clue"></div><div class="opts"></div></div>';
-    el.querySelector('.clue').textContent=q.c;
-    q.o.forEach(function(t,k){var b=document.createElement('button');b.type='button';b.innerHTML='<span class="lt">'+L[k]+'</span><span class="tx"></span><span class="mk"></span>';b.querySelector('.tx').textContent=t;
-      b.onclick=function(){
-        var bs=el.querySelectorAll('.opts button'),good=k===q.a;bs.forEach(function(x){x.disabled=true});
-        bs[q.a].classList.add('ok');bs[q.a].querySelector('.mk').textContent='✓';
-        res[i]=good;
-        if(good){var r=b.getBoundingClientRect(),cr=el.getBoundingClientRect();burst(r.left-cr.left+r.width/2,r.top-cr.top+r.height/2,16);
-          var pl=document.createElement('span');pl.className='plus';pl.textContent='+1';el.querySelector('.qtop').appendChild(pl)}
-        else{b.classList.add('ko');b.querySelector('.mk').textContent='✗';el.classList.add('shake')}
-        el.querySelector('.qs').textContent='⭐ '+hits();
-        var f=document.createElement('div');f.className='fact '+(good?'g':'b');
-        f.innerHTML='<b>'+(good?'¡Buenazo!':'¡Casi! Era '+q.o[q.a]+'.')+'</b><span></span><i class="tm"></i>';f.querySelector('span').textContent=q.f;
-        el.querySelector('.opts').after(f);
-        setTimeout(function(){var bd=el.querySelector('.qbody');if(bd&&!RM){bd.classList.add('out');setTimeout(function(){i++;show()},260)}else{i++;show()}},2600)};
-      el.querySelector('.opts').appendChild(b)});
+/* Juego */
+const PREGUNTAS = [
+  ['Pescado crudo «cocinado» solo con limón, con cebolla morada, ají y batata.', ['Ceviche','Causa limeña','Tamal'], 0, '¡Buenazo! Es el plato que más nombran nuestros clientes.'],
+  ['Ternera salteada con cebolla, tomate, patatas fritas y arroz, todo junto.', ['Ají de gallina','Lomo saltado','Arroz chaufa'], 1, 'Patatas fritas y arroz en el mismo plato: así se come en Perú.'],
+  ['Arroz frito de herencia china, con huevo y sazón oriental.', ['Arroz con mariscos','Mostrito','Arroz chaufa'], 2, 'Herencia de la inmigración china en Perú: la cocina chifa.'],
+  ['Brochetas de corazón de res a la parrilla, bien sazonadas.', ['Anticuchos','Tamales','Alitas'], 0, 'Clásico de carretilla en Lima, con su choclo y su papa.'],
+  ['Pollo deshilachado en una crema amarilla de ají, con arroz.', ['Causa limeña','Ají de gallina','Papa rellena'], 1, 'La crema lleva ají amarillo, pan, leche y nueces. Pura casa.']
+];
+let juegoIdx = 0, juegoPuntos = 0;
+const cajaJuego = document.getElementById('juego-caja');
+function pintarJuego(){
+  if (juegoIdx >= PREGUNTAS.length){
+    const msg = juegoPuntos === 5 ? '¡Eres más peruano que el ají amarillo!' : juegoPuntos >= 3 ? 'Nada mal. Te falta una visita a la Plaza de la Iglesia.' : 'Tranquilo: se aprende comiendo. Ven y lo comprobamos.';
+    cajaJuego.innerHTML = `<div class="resultado"><div class="trofeo">🏆</div><div class="nota">${juegoPuntos}/5</div><p>${msg}</p>
+      <button class="btn" id="juego-otra">Jugar otra vez</button> <a class="btn btn-rojo" href="#carta">Ir a la carta</a></div>`;
+    document.getElementById('juego-otra').onclick = () => { juegoIdx = 0; juegoPuntos = 0; pintarJuego(); };
+    return;
   }
-  show();
-})();
+  const [pista, opciones, correcta, dato] = PREGUNTAS[juegoIdx];
+  cajaJuego.innerHTML = `
+    <div class="juego-meta"><span>Plato ${juegoIdx + 1}/5</span><span>⭐ ${juegoPuntos}</span></div>
+    <div class="barra"><i style="width:${juegoIdx / 5 * 100}%"></i></div>
+    <p class="pista">${pista}</p>
+    ${opciones.map((op, i) => `<button class="opcion" data-i="${i}"><span class="letra">${'ABC'[i]}</span>${op}</button>`).join('')}
+    <p class="dato-juego" id="dato-juego">${dato}</p>`;
+  cajaJuego.querySelectorAll('.opcion').forEach(btn => btn.onclick = () => {
+    const i = parseInt(btn.dataset.i);
+    cajaJuego.querySelectorAll('.opcion').forEach((b, j) => {
+      b.disabled = true;
+      if (j === correcta) b.classList.add('acierto');
+      else if (j === i) b.classList.add('fallo');
+    });
+    if (i === correcta) juegoPuntos++;
+    document.getElementById('dato-juego').style.display = 'block';
+    setTimeout(() => { juegoIdx++; pintarJuego(); }, 1900);
+  });
+}
+pintarJuego();
+
+/* Menú móvil */
+const menu = document.getElementById('menu');
+document.getElementById('burger').onclick = () => menu.classList.toggle('abierto');
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('abierto')));
+let ultimoScroll = window.scrollY;
+window.addEventListener('scroll', () => {
+  if (Math.abs(window.scrollY - ultimoScroll) > 8){ menu.classList.remove('abierto'); ultimoScroll = window.scrollY; }
+}, {passive: true});
+
+/* Revelado al hacer scroll */
+const io = new IntersectionObserver(entradas => entradas.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+}), {threshold: .12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 </body>
 </html>
