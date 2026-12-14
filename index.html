@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:wght@400;500;700;800&display=swap">
+<link rel="preload" as="image" href="img/machu-picchu.jpg">
 <style>
 /* Layout: la alegría de una picantería limeña — rótulo gordo como su logo, rojo de la bandera, amarillo ají y una carta impresa con precios en columna */
 :root{
@@ -408,8 +409,8 @@ body.has-order footer .wrap{padding-bottom:calc(110px + env(safe-area-inset-bott
 @media (max-width:880px){.hero-pics .b{aspect-ratio:4/3}}
 
 /* Animación de entrada */
-.intro{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:26px;background:var(--red);color:#fff;animation:intro-up .7s cubic-bezier(.77,0,.18,1) 2s forwards}
-.intro::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(135deg,var(--red) 50%,transparent 50%) 0 0/24px 100%,linear-gradient(225deg,var(--red) 50%,transparent 50%) 0 0/24px 100%}
+.intro{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:26px;background:linear-gradient(rgba(32,8,4,.55),rgba(32,8,4,.72)),#2a0d08 url(img/machu-picchu.jpg) 50% center/cover no-repeat;color:#fff;animation:intro-up .7s cubic-bezier(.77,0,.18,1) 2s forwards}
+.intro::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(135deg,#190905 50%,transparent 50%) 0 0/24px 100%,linear-gradient(225deg,#190905 50%,transparent 50%) 0 0/24px 100%}
 .intro-orbit{position:relative;width:250px;height:250px;display:grid;place-items:center}
 .intro-orbit img{width:200px;animation:intro-pop .8s cubic-bezier(.3,1.7,.45,1) .15s both}
 .intro-ring{position:absolute;inset:0;border:2px dashed rgba(255,255,255,.4);border-radius:50%;animation:intro-spin 6s linear infinite}
